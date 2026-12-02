@@ -1,0 +1,174 @@
+/* Colour layer: silver metal + two deep brand colours over the graphite base.
+   Sapphire belongs to commercial, bronze to residential; silver ties the whole site together. */
+:root {
+  --silver-hi: #FFFFFF;
+  --silver-1: #E9ECF0;
+  --silver-2: #C3C9D1;
+  --silver-3: #8C939D;
+  --silver-4: #5E646D;
+  --sapphire: #3E74C4;
+  --sapphire-soft: #9DC0EC;
+  --sapphire-deep: #0B1830;
+  --bronze: #C9A26A;
+  --bronze-soft: #E3C99B;
+  --bronze-deep: #1D150D;
+  --deep: var(--sapphire-deep);
+  --glow: var(--sapphire);
+  --steel: var(--sapphire-soft);
+  --champagne: var(--bronze-soft);
+  --edge-1: rgba(255, 255, 255, 0.30);
+  --edge-2: rgba(255, 255, 255, 0.05);
+  --metal: linear-gradient(180deg, #FFFFFF 0%, #E4E8ED 38%, #9EA5AF 62%, #E8EBEF 100%);
+  --metal-btn: linear-gradient(180deg, #FDFDFE 0%, #E2E6EB 48%, #BAC1CA 52%, #D9DEE4 100%);
+}
+.page-commercial { --deep: var(--sapphire-deep); --glow: var(--sapphire); }
+.page-residential { --deep: var(--bronze-deep); --glow: var(--bronze); }
+
+/* ---------- silver type ---------- */
+.h2, .p-hero h1, .gate-head h1, .tile h2, .next h2, .format h3, .spec-hero .fig, .terms2 .fig, .terms2 .fig-text, .st-total .amount {
+  background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.metal { background: linear-gradient(100deg, #8E959F 0%, #FFFFFF 30%, #C9CED5 50%, #FFFFFF 70%, #8E959F 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s var(--ease-io) 1.5s infinite; }
+@keyframes sheen { 0%, 60% { background-position: 100% 0; } 100% { background-position: -120% 0; } }
+.statement-line em, .h2 em { -webkit-text-fill-color: currentColor; }
+
+/* ---------- silver buttons with a passing light ---------- */
+.btn {
+  background: var(--metal-btn); color: #0A0B0D; border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 8px 24px -12px rgba(200, 210, 225, 0.55);
+  position: relative; overflow: hidden; isolation: isolate;
+}
+.btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.95), transparent); transform: skewX(-20deg);
+  transition: left 700ms var(--ease);
+}
+.btn:hover { background: var(--metal-btn); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 14px 34px -12px rgba(210, 220, 235, 0.7); }
+.btn:hover::after { left: 120%; }
+.btn--ghost { background: rgba(255, 255, 255, 0.03); color: var(--text); border-color: rgba(220, 226, 234, 0.35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.btn--ghost::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.18), transparent); }
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(230, 235, 240, 0.7); box-shadow: none; }
+.tile-go i, .next .go i { background: var(--metal-btn); box-shadow: inset 0 1px 0 #fff; }
+
+/* ---------- brushed-silver edges on cards ---------- */
+.card {
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface)) padding-box,
+              linear-gradient(155deg, var(--edge-1), var(--edge-2) 35%, var(--edge-2) 70%, color-mix(in srgb, var(--acc) 40%, transparent)) border-box;
+}
+.aud button[aria-pressed="true"] { border-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 22%, var(--surface-2)), var(--surface)) padding-box,
+              linear-gradient(155deg, rgba(255, 255, 255, 0.6), var(--acc)) border-box; }
+.aud button[aria-pressed="true"] .k i { background: var(--metal-btn); border-color: #fff; }
+.opt input:checked + span { border-color: var(--silver-2); background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 20%, var(--surface-2)), var(--surface)); }
+.seg2 .opt input:checked + span { background: var(--metal-btn); color: #0A0B0D; border: 0; }
+.svc li::after { background: linear-gradient(90deg, var(--silver-1), var(--acc)); width: 40px; }
+
+/* ---------- header ---------- */
+.site-head.is-scrolled, .site-head.is-solid { background: color-mix(in srgb, var(--deep) 55%, rgba(10, 11, 13, 0.75)); }
+.site-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; opacity: 0; transition: opacity 400ms;
+  background: linear-gradient(90deg, transparent, rgba(220, 226, 234, 0.5), transparent); }
+.site-head.is-scrolled::after { opacity: 1; }
+.brand-name { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- home: coloured air and tinted tiles ---------- */
+.gate { background:
+  radial-gradient(70% 55% at 15% 0%, rgba(62, 116, 196, 0.22), transparent 60%),
+  radial-gradient(55% 50% at 100% 100%, rgba(201, 162, 106, 0.16), transparent 60%),
+  linear-gradient(180deg, #0B0F17, var(--bg)); }
+.tile--com::before { background: linear-gradient(180deg, rgba(11, 24, 48, 0.05) 0%, rgba(11, 24, 48, 0.45) 45%, rgba(9, 18, 36, 0.96) 100%); }
+.tile--res::before { background: linear-gradient(180deg, rgba(29, 21, 13, 0.05) 0%, rgba(29, 21, 13, 0.45) 45%, rgba(24, 17, 10, 0.96) 100%); }
+.tile .photo::after, .p-hero .photo::after, .next .photo::after, .obj .photo::after, .split .photo::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: color; opacity: 0.55; pointer-events: none; background: var(--glow);
+}
+.tile--com .photo::after { background: var(--sapphire); }
+.tile--res .photo::after { background: var(--bronze); }
+.tile { border: 1px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+              linear-gradient(160deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.06) 40%, color-mix(in srgb, var(--tile-acc) 70%, transparent)) border-box; }
+.tile-tag { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.28); }
+
+/* ---------- inner hero tinted with the page colour ---------- */
+.p-hero::before { background:
+  linear-gradient(90deg, color-mix(in srgb, var(--deep) 92%, #000) 0%, color-mix(in srgb, var(--deep) 55%, transparent) 55%, transparent 100%),
+  linear-gradient(0deg, var(--bg) 0%, transparent 40%); }
+.p-hero-side { border-top-color: rgba(220, 226, 234, 0.45); }
+
+/* ---------- deep colour band ---------- */
+.band-deep { position: relative; isolation: isolate;
+  background: radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 60%),
+              radial-gradient(60% 70% at 0% 100%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 60%),
+              var(--deep); }
+.band-deep::before, .band-deep::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(220, 226, 234, 0.55), transparent); }
+.band-deep::before { top: 0; } .band-deep::after { bottom: 0; }
+.band-deep .card { --surface: color-mix(in srgb, var(--deep) 70%, #000); --surface-2: color-mix(in srgb, var(--deep) 60%, #1c2129); }
+.band-deep .flow li { border-color: rgba(220, 226, 234, 0.14); }
+
+/* ---------- platinum band: the light, silver section ---------- */
+.band-platinum {
+  --text: #0C0E12; --muted: #4A515B; --faint: #646B75;
+  --line: rgba(12, 14, 18, 0.12); --line-2: rgba(12, 14, 18, 0.24);
+  --surface: #EEF0F3; --surface-2: #FFFFFF;
+  --edge-1: rgba(255, 255, 255, 1); --edge-2: rgba(12, 14, 18, 0.08);
+  --metal: linear-gradient(180deg, #0C0E12 0%, #2A2F37 55%, #5D646E 100%);
+  color: var(--text); color-scheme: light;
+  background: linear-gradient(180deg, #F2F4F6 0%, #DCE0E5 55%, #C9CED5 100%);
+  position: relative;
+}
+.page-commercial .band-platinum, .page-home .band-platinum { --acc: #2F5F9E; }
+.page-residential .band-platinum { --acc: #8A6532; }
+.band-platinum .eyebrow::before { box-shadow: none; }
+.band-platinum .card { box-shadow: 0 30px 60px -36px rgba(12, 14, 18, 0.45); }
+.band-platinum .card::before { box-shadow: inset 0 1px 0 #fff; }
+.band-platinum .btn { background: linear-gradient(180deg, #2A2F37, #0C0E12); color: #F3F4F6; border-color: #0C0E12; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 28px -14px rgba(12, 14, 18, 0.6); }
+.band-platinum .btn::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.25), transparent); }
+.band-platinum .pillar .big { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; animation: none; }
+.band-platinum ::selection { background: #0C0E12; color: #fff; }
+
+/* ---------- money statement glows in the page colour ---------- */
+.statement::after { background: radial-gradient(520px circle at 100% 0%, color-mix(in srgb, var(--glow) 35%, transparent), transparent 60%); }
+.st-total { border-top: 1px solid rgba(220, 226, 234, 0.25); margin-top: 6px; }
+.timeline .bar { background: linear-gradient(90deg, rgba(220, 226, 234, 0.2), var(--silver-1) 40%, var(--acc)); }
+.timeline .ti.on::before { background: var(--metal-btn); border-color: #fff; box-shadow: 0 0 14px var(--acc), 0 0 2px #fff; }
+
+/* ---------- contact & footer ---------- */
+.contact-card::after { background: radial-gradient(700px circle at 0% 100%, color-mix(in srgb, var(--glow) 28%, transparent), transparent 60%), radial-gradient(500px circle at 100% 0%, rgba(220, 226, 234, 0.08), transparent 60%); }
+.foot { position: relative; border-top: 0; background: linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--deep) 70%, var(--bg))); }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(220, 226, 234, 0.6), transparent); }
+.foot-mark { width: max-content; font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; line-height: 0.9; white-space: nowrap; font-size: 14vw; margin-bottom: clamp(36px, 5vw, 64px);
+  background: linear-gradient(180deg, #F4F6F8 0%, #AEB5BF 55%, rgba(120, 128, 140, 0.25) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (prefers-reduced-motion: reduce) { .metal { animation: none; } }
+
+.spec-hero .fig { font-size: clamp(3.5rem, 1.4rem + 6vw, 7.5rem); white-space: nowrap; }
+
+/* ---------- holographic scenes replace photographs ---------- */
+.viz { --vacc: var(--sapphire); position: absolute; inset: 0; z-index: -2; overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 62%, color-mix(in srgb, var(--vacc) 20%, transparent), transparent 70%), linear-gradient(180deg, #04060A 0%, #080B12 100%); }
+.viz[data-scene="residential"], .viz[data-scene="house"] { --vacc: var(--bronze); }
+.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vizbox { position: relative; z-index: auto; grid-column: 1 / span 6; aspect-ratio: 5 / 4; max-width: 100%; border-radius: var(--r-lg); border: 1px solid var(--line-2); }
+.split--rev .vizbox { grid-column: 7 / span 6; grid-row: 1; }
+.p-hero .viz { background: radial-gradient(60% 70% at 72% 60%, color-mix(in srgb, var(--vacc) 22%, transparent), transparent 70%), linear-gradient(180deg, #04060A, #0A0D14); }
+.p-hero::before { background: linear-gradient(90deg, rgba(4, 6, 10, 0.88) 0%, rgba(4, 6, 10, 0.35) 50%, transparent 75%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
+.tile--com::before { background: linear-gradient(180deg, transparent 0%, transparent 42%, rgba(6, 12, 26, 0.85) 75%, rgba(5, 10, 22, 0.98) 100%); }
+.tile--res::before { background: linear-gradient(180deg, transparent 0%, transparent 42%, rgba(22, 16, 9, 0.85) 75%, rgba(18, 13, 8, 0.98) 100%); }
+.obj::before { background: linear-gradient(180deg, transparent 45%, rgba(4, 6, 10, 0.92)); }
+.obj { aspect-ratio: 4 / 5; }
+.next::before { background: linear-gradient(90deg, rgba(4, 6, 10, 0.94) 0%, rgba(4, 6, 10, 0.5) 45%, transparent 70%); }
+@media (max-width: 960px) {
+  .vizbox, .split--rev .vizbox { grid-column: 1 / -1; grid-row: auto; }
+  .p-hero::before { background: linear-gradient(0deg, var(--bg) 0%, rgba(4, 6, 10, 0.85) 45%, rgba(4, 6, 10, 0.2) 75%, transparent 100%); }
+}
+
+.split > .vizbox { grid-column: 1 / span 6; grid-row: 1; }
+.split > .vizbox + div { grid-column: 8 / span 5; grid-row: 1; }
+.split--rev > .vizbox { grid-column: 7 / span 6; grid-row: 1; }
+.split--rev > div:not(.vizbox) { grid-column: 1 / span 5; grid-row: 1; }
+.p-hero-side { padding: 6px 18px; border-radius: 18px; border: 1px solid rgba(220, 226, 234, 0.16); background: rgba(6, 8, 12, 0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.p-hero-side div:last-child { border-bottom: 0; }
+@media (max-width: 960px) {
+  .split > .vizbox, .split > .vizbox + div, .split--rev > .vizbox, .split--rev > div:not(.vizbox) { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 640px) { .tile { min-height: 620px; } }

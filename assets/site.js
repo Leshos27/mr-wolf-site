@@ -1,0 +1,334 @@
+(() => {
+  /* ---------- 0. Brand name lives here: change it once for the whole site ---------- */
+  const BRAND = 'Mr. Wolf';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* storage blocked: fine */ } },
+  };
+
+  $$('[data-brand]').forEach((el) => { el.textContent = BRAND; });
+  document.title = document.title.replace(/^[^—]+/, BRAND + ' ');
+  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- 1. Russian typography: no hanging short words ---------- */
+  const SHORT = /(^|[\s(«])(в|к|с|у|о|а|и|я|до|на|от|за|по|не|из|со|во|без|для|под|над|при|или|мы|вы|их)\s/gi;
+  const nb = (s) => s.replace(SHORT, '$1$2 ').replace(SHORT, '$1$2 ').replace(/ —/g, ' —');
+  const walk = (node) => {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) n.nodeValue = nb(n.nodeValue);
+      else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|SVG|CANVAS)$/i.test(n.tagName)) walk(n);
+    }
+  };
+  walk(document.body);
+
+  /* ---------- 2. Header & mobile menu ---------- */
+  const head = $('#head');
+  if (head) {
+    const onScroll = () => head.classList.toggle('is-scrolled', window.scrollY > 10);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  const menuBtn = $('.menu-btn'), menu = $('#mobile-menu');
+  if (menuBtn && menu) {
+    const setMenu = (open) => {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      $('[data-menu-label]', menuBtn).textContent = open ? 'Закрыть' : 'Меню';
+      document.body.style.overflow = open ? 'hidden' : '';
+      head.classList.toggle('is-solid', open);
+    };
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+    window.addEventListener('resize', () => { if (window.innerWidth > 960 && !menu.hidden) setMenu(false); });
+  }
+
+  /* ---------- 3. Play-once helper ---------- */
+  const onView = (el, cb, threshold = 0.35) => {
+    if (!el || reduce || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { io.disconnect(); cb(); } });
+    }, { threshold });
+    io.observe(el);
+  };
+
+  /* ---------- 4. Intro: the tunnel launch (home page, once per visit) ---------- */
+  const gate = $('[data-gate]');
+  if (gate && !reduce && !store.get('mw-intro-seen')) {
+    store.set('mw-intro-seen', '1');
+    const root = document.documentElement;
+    root.classList.add('intro-on');
+    const ov = document.createElement('div');
+    ov.className = 'intro';
+    ov.innerHTML = '<canvas aria-hidden="true"></canvas><div class="intro-mark" aria-hidden="true"></div><button class="intro-skip" type="button">Пропустить</button>';
+    $('.intro-mark', ov).textContent = BRAND;
+    document.body.appendChild(ov);
+    const cv = $('canvas', ov), ctx = cv.getContext('2d');
+    const mark = $('.intro-mark', ov);
+    let W, H, DPR;
+    const size = () => { DPR = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+    size(); window.addEventListener('resize', size);
+
+    const DUR = 2900, FAR = 7;
+    const frames = Array.from({ length: 34 }, (_, i) => ({ z: 0.25 + (i / 34) * FAR, tint: i % 4 === 0 ? 'steel' : i % 7 === 0 ? 'champ' : 'white' }));
+    const streaks = Array.from({ length: 140 }, () => ({ a: Math.random() * Math.PI * 2, r: 0.05 + Math.random() * 0.9, w: 0.4 + Math.random() * 1.2 }));
+    const col = { white: [226, 230, 236], steel: [92, 143, 222], champ: [214, 176, 116] };
+    const ease = (x) => x * x * x;
+    let t0 = null, done = false, raf;
+
+    const rrect = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+
+    const finish = () => {
+      if (done) return; done = true;
+      cancelAnimationFrame(raf);
+      root.classList.remove('intro-on');
+      ov.classList.add('is-done');
+      setTimeout(() => ov.remove(), 800);
+    };
+    const frame = (now) => {
+      if (t0 === null) t0 = now;
+      const t = now - t0, p = Math.min(1, t / DUR);
+      const speed = 0.6 + 16 * ease(p);
+      const dt = 1 / 60;
+      ctx.fillStyle = 'rgba(5, 6, 7, 0.55)';
+      ctx.fillRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, base = Math.min(W, H) * 0.42, ar = W / H;
+
+      // speed streaks
+      for (const s of streaks) {
+        s.r *= 1 + speed * dt * 0.9;
+        if (s.r > 1.6) s.r = 0.04 + Math.random() * 0.1;
+        const r1 = s.r * Math.max(W, H) * 0.6, r2 = r1 * (1 + 0.04 + speed * 0.012);
+        const a = Math.min(1, s.r * 1.4) * (0.25 + 0.5 * p);
+        ctx.strokeStyle = `rgba(220, 226, 234, ${a})`;
+        ctx.lineWidth = s.w;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(s.a) * r1, cy + Math.sin(s.a) * r1);
+        ctx.lineTo(cx + Math.cos(s.a) * r2, cy + Math.sin(s.a) * r2);
+        ctx.stroke();
+      }
+      // portal frames rushing towards the viewer
+      for (const f of frames) {
+        f.z -= speed * dt;
+        if (f.z < 0.12) { if (p < 0.82) f.z += FAR; else continue; }
+        const sc = 1 / f.z;
+        const w = base * ar * 0.9 * sc, h = base * 0.9 * sc;
+        const alpha = Math.min(1, (FAR - f.z) / FAR * 1.4) * Math.min(1, f.z / 0.5);
+        const c = col[f.tint];
+        ctx.strokeStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${alpha * (f.tint === 'white' ? 0.55 : 0.9)})`;
+        ctx.lineWidth = Math.min(3, 0.6 * Math.sqrt(sc));
+        rrect(cx - w / 2, cy - h / 2, w, h, Math.min(28 * sc, h / 2));
+        ctx.stroke();
+      }
+      // a soft light at the end of the tunnel
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, base * (0.5 + 2.5 * ease(p)));
+      glow.addColorStop(0, `rgba(225, 233, 245, ${0.06 + 0.22 * ease(p)})`);
+      glow.addColorStop(0.45, `rgba(62, 116, 196, ${0.05 + 0.12 * ease(p)})`);
+      glow.addColorStop(1, 'rgba(62, 116, 196, 0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+      // the name flies through
+      const mp = Math.min(1, t / 700);
+      const fly = Math.max(0, (t - 1100) / 1500);
+      mark.style.opacity = String(Math.min(mp, 1 - Math.min(1, fly * 1.4)));
+      mark.style.transform = `scale(${1 + ease(Math.min(1, fly)) * 5})`;
+      mark.style.letterSpacing = `${0.4 + 0.25 * mp}em`;
+
+      if (t > DUR) { finish(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    $('.intro-skip', ov).addEventListener('click', finish);
+    ov.addEventListener('click', (e) => { if (e.target === cv) finish(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); }, { once: true });
+    setTimeout(finish, DUR + 1500); // safety net
+  }
+
+  /* ---------- 4b. Footer wordmark fits the width ---------- */
+  const fit = () => $$('[data-fit]').forEach((el) => {
+    const box = el.parentElement, cs = getComputedStyle(box);
+    const w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.fontSize = '100px';
+    el.style.fontSize = Math.floor(100 * w / el.scrollWidth * 0.995) + 'px';
+  });
+  fit(); window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  /* ---------- 5. Tiles: light follows the pointer; a launch into the page ---------- */
+  $$('.tile').forEach((tile) => {
+    tile.addEventListener('pointermove', (e) => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      tile.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+    tile.addEventListener('click', (e) => {
+      if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const r = tile.getBoundingClientRect();
+      const v = document.createElement('div');
+      v.className = 'launch-veil';
+      Object.assign(v.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: '0' });
+      document.body.appendChild(v);
+      requestAnimationFrame(() => {
+        v.style.opacity = '1';
+        requestAnimationFrame(() => Object.assign(v.style, { left: '0px', top: '0px', width: window.innerWidth + 'px', height: window.innerHeight + 'px', borderRadius: '0px' }));
+      });
+      setTimeout(() => { window.location.href = tile.getAttribute('href'); }, 720);
+      setTimeout(() => v.remove(), 3000);
+    });
+  });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) $$('.launch-veil').forEach((v) => v.remove()); });
+
+  /* ---------- 6. Audience switch (commercial: owner / tenant) ---------- */
+  const aud = $('[data-aud]');
+  if (aud) {
+    const btns = $$('button', aud);
+    const panels = $$('[data-panel]');
+    const roleSel = $('#f-role');
+    const show = (key, scroll, user) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.for === key)));
+      panels.forEach((p) => {
+        const on = p.dataset.panel === key;
+        p.hidden = !on;
+        if (on && user && !reduce) { p.classList.remove('is-in'); void p.offsetWidth; p.classList.add('is-in'); }
+      });
+      if (roleSel) roleSel.value = key === 'tenant' ? 'Арендатор коммерческого помещения' : 'Собственник коммерческого помещения';
+      if (user && history.replaceState) { try { history.replaceState(null, '', '#' + key); } catch (e) { /* sandboxed: fine */ } }
+      if (scroll) $('#audience').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      startTimelines();
+    };
+    btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.for, false, true)));
+    $$('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.goto, true, true); }));
+    const fromHash = location.hash.replace('#', '');
+    if (fromHash === 'tenant' || fromHash === 'owner') { show(fromHash, false, false); setTimeout(() => $('#audience').scrollIntoView(), 60); }
+    else show('owner', false, false);
+  }
+
+  /* ---------- 7. Owner statement ---------- */
+  const fmt = (n) => (n < 0 ? '−' : '+') + Math.abs(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  const fmtPlain = (n) => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  $$('[data-statement]').forEach((st) => {
+    const rows = $$('.st-rows li', st);
+    const total = rows.reduce((s, li) => s + Number(li.dataset.v), 0);
+    rows.forEach((li, i) => { li.style.setProperty('--i', i); $('.sum', li).textContent = fmt(Number(li.dataset.v)); });
+    const totalEl = $('[data-total]', st);
+    totalEl.textContent = fmtPlain(total);
+    onView(st, () => {
+      st.classList.add('play');
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0 - 600) / 1300);
+        if (p > 0) totalEl.textContent = fmtPlain(total * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      totalEl.textContent = fmtPlain(0);
+      requestAnimationFrame(tick);
+    });
+  });
+
+  /* ---------- 8. Timelines: a light runs through the stages ---------- */
+  function startTimelines() {
+    $$('[data-timeline]').forEach((tl) => {
+      if (tl.dataset.bound || tl.closest('[hidden]')) return;
+      tl.dataset.bound = '1';
+      const items = $$('.ti', tl), bar = $('.bar', tl);
+      onView(tl, () => {
+        tl.classList.add('playing');
+        items.forEach((li) => li.classList.remove('on'));
+        bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)';
+        void tl.offsetWidth; bar.style.transition = '';
+        requestAnimationFrame(() => { bar.style.transform = 'scaleX(1)'; });
+        const step = 3600 / items.length;
+        items.forEach((li, i) => setTimeout(() => li.classList.add('on'), 120 + i * step));
+        setTimeout(() => tl.classList.remove('playing'), 200 + items.length * step);
+      }, 0.5);
+    });
+  }
+  startTimelines();
+
+  /* ---------- 9. Scenario picker: what happened × which standard ---------- */
+  const STD = {
+    eco: 'Эконом: разумное восстановление работоспособности с минимально необходимыми затратами.',
+    opt: 'Оптимальный: приоритет надёжности, ресурса и снижения вероятности повторных проблем.',
+  };
+  const CASES = {
+    tap: { title: 'Течёт смеситель в квартире', who: 'Сантехник из проверенной базы. Время визита согласуем с жильцами.',
+      eco: 'Устраняем течь: меняем картридж или прокладки, подтягиваем соединения.',
+      opt: 'Меняем смеситель на надёжную модель, проверяем подводку и запорные краны, чтобы течь не повторилась.',
+      okEco: 'Обычная работа в пределах лимита, без отдельного согласования.',
+      okOpt: 'Если новый смеситель дороже лимита, сначала пришлём смету на согласование.' },
+    washer: { title: 'Сломалась стиральная машина у жильцов', who: 'Мастер по бытовой технике. Визит согласуем с жильцами.',
+      eco: 'Диагностика и ремонт: замена насоса, ремня, датчика или уплотнителя.',
+      opt: 'Если ремонт дорогой или поломка повторная, предлагаем замену машины с доставкой и установкой.',
+      okEco: 'Ремонт в пределах лимита, без отдельного согласования.',
+      okOpt: 'Покупку новой техники согласуем с вами: модель и цену.' },
+    vacant: { title: 'Жильцы съехали, квартиру пора сдавать', who: 'Управляющий, клининг и мастер.',
+      eco: 'Принимаем квартиру по описи с фото, делаем уборку и мелкий ремонт, запускаем показы.',
+      opt: 'Плюс косметический ремонт и замена изношенного. Ищем и проверяем новых жильцов, готовим договор.',
+      okEco: 'Мелкие работы в пределах лимита.',
+      okOpt: 'Ремонт сверх лимита отдельной сметой. Поиск жильцов оплачивается отдельно.' },
+    winter: { title: 'Загородный дом нужно подготовить к зиме', who: 'Управляющий и профильные мастера.',
+      eco: 'Осмотр дома, проверка кровли и водостоков, консервация того, что может замёрзнуть.',
+      opt: 'Плюс проверка отопления и электрики профильными мастерами, график плановых визитов на зиму с фотоотчётом.',
+      okEco: 'В пределах лимита, без отдельного согласования.',
+      okOpt: 'Работы по итогам проверки идут отдельной сметой на согласование.' },
+    power: { title: 'Выбило автомат, в зале кафе нет света', who: 'Электрик с допуском. Приезд согласуем с вашей сменой.',
+      eco: 'Находим причину, восстанавливаем питание, меняем неисправный автомат.',
+      opt: 'Плюс ревизия щита и нагрузки по линиям, с рекомендациями, чтобы автомат не выбивало снова.',
+      okEco: 'В пределах лимита, без отдельного согласования.',
+      okOpt: 'Работы по итогам ревизии идут отдельной сметой на согласование.' },
+    grease: { title: 'Переполнен жироуловитель, запах на кухне', who: 'Специализированная бригада по жироудалению.',
+      eco: 'Внеплановая откачка и очистка жироуловителя.',
+      opt: 'Очищаем жироуловитель, вытяжной зонт, фильтры и вентканалы, ставим кухню на регулярный график.',
+      okEco: 'Разовая очистка в пределах лимита.',
+      okOpt: 'Регулярный график закрепляем в договоре, дальше без отдельных согласований.' },
+    door: { title: 'Не закрывается входная дверь магазина', who: 'Мастер по дверям и замкам.',
+      eco: 'Регулируем дверь и доводчик, при необходимости меняем личинку замка.',
+      opt: 'Меняем доводчик или замок на более надёжный, проверяем петли и фурнитуру.',
+      okEco: 'В пределах лимита, без отдельного согласования.',
+      okOpt: 'Если замок или доводчик дороже лимита, согласуем модель и цену.' },
+    clean: { title: 'Нужна уборка после ремонта', who: 'Клининговая бригада.',
+      eco: 'Генеральная уборка помещения после ремонта.',
+      opt: 'Генеральная уборка, мойка окон и витрин, вывоз строительного мусора.',
+      okEco: 'В пределах лимита, без отдельного согласования.',
+      okOpt: 'Вывоз мусора считаем по объёму, стоимость согласуем заранее.' },
+  };
+  $$('[data-picker]').forEach((picker) => {
+    const ticket = $('[data-ticket]', picker.parentElement);
+    const meta = $('[data-t-no]', ticket);
+    if (meta) meta.textContent = 'Заявка · ' + new Date().toLocaleDateString('ru-RU');
+    const render = () => {
+      const c = CASES[$('input[data-case]:checked', picker).value];
+      const s = $('input[data-std]:checked', picker).value;
+      $('[data-t-title]', ticket).textContent = nb(c.title);
+      $('[data-t-std]', ticket).textContent = nb(STD[s]);
+      $('[data-t-what]', ticket).textContent = nb(s === 'eco' ? c.eco : c.opt);
+      $('[data-t-who]', ticket).textContent = nb(c.who);
+      $('[data-t-ok]', ticket).textContent = nb(s === 'eco' ? c.okEco : c.okOpt);
+      if (!reduce) { ticket.classList.remove('swap'); void ticket.offsetWidth; ticket.classList.add('swap'); }
+    };
+    picker.addEventListener('change', render);
+  });
+
+  /* ---------- 10. Form ---------- */
+  $$('[data-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      const check = (name, msg) => {
+        const input = form.elements[name], err = $(`[data-err="${name}"]`, form);
+        const bad = !input.value.trim();
+        input.closest('.field').classList.toggle('invalid', bad);
+        input.setAttribute('aria-invalid', String(bad));
+        err.textContent = bad ? msg : '';
+        if (bad && ok) { input.focus(); ok = false; }
+      };
+      check('name', 'Напишите, как к вам обращаться.');
+      check('contact', 'Оставьте телефон или ник в Telegram, чтобы мы могли связаться.');
+      $('[data-status]', form).textContent = ok ? 'Заявка заполнена. Это макет сайта: отправку менеджеру подключим при запуске.' : '';
+    });
+  });
+})();

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. Wolf — коммерческая недвижимость</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Управление коммерческими помещениями для собственников и арендаторов: поиск арендаторов, эксплуатация, жироудаление, отчёты.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/colors.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-commercial">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-head" id="head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html" aria-label="На главную"><span class="brand-name" data-brand>Mr. Wolf</span><span class="brand-sub">Управление недвижимостью</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="commercial.html" aria-current="page">Коммерческая</a>
+      <a href="residential.html">Жилая</a>
+      <a href="#terms">Условия</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="btn btn--sm head-cta" href="#contact">Получить расчёт</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="bars" aria-hidden="true"></span><span data-menu-label>Меню</span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="index.html">Главная</a>
+  <a href="commercial.html" aria-current="page">Коммерческая</a>
+  <a href="residential.html">Жилая</a>
+  <a href="#terms">Условия</a>
+  <a href="#contact">Контакты</a>
+  <a class="btn" href="#contact">Получить расчёт</a>
+</div>
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="p-hero" aria-labelledby="hero-h">
+    <div class="viz" data-scene="commercial" data-cx="0.72" data-cy="0.36" data-cxm="0.5" data-cym="0.26" data-zoom="0.95"></div>
+    <div class="wrap p-hero-grid">
+      <div class="p-hero-text">
+        <a class="crumb rise" href="index.html"><span aria-hidden="true">←</span> Главная</a>
+        <span class="eyebrow rise" style="--i:1">Коммерческая недвижимость</span>
+        <h1 class="rise" id="hero-h" style="--i:2">Управление коммерческими помещениями</h1>
+        <p class="lead rise" style="--i:3">Кафе, магазины, офисы, склады и ПВЗ. Работаем с собственниками помещений и с арендаторами, которым нужна эксплуатация без лишних звонков.</p>
+        <div class="p-hero-actions rise" style="--i:4">
+          <a class="btn" href="#owner" data-goto="owner">Я собственник <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#tenant" data-goto="tenant">Я арендатор</a>
+        </div>
+      </div>
+      <dl class="p-hero-side rise" style="--i:5">
+        <div><dt>Собственникам</dt><dd>5–10% от аренды</dd></div>
+        <div><dt>Арендаторам</dt><dd>Абонентская плата</dd></div>
+        <div><dt>По каждой заявке</dt><dd>Фото и акт</dd></div>
+        <div><dt>Старт</dt><dd>Пилот на 1–2 месяца</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ OBJECTS ============ -->
+  <section class="section--tight" aria-labelledby="obj-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Объекты</span>
+          <h2 class="h2" id="obj-h">Помещения, которые мы ведём</h2>
+        </div>
+        <p>Одно помещение или сеть точек ведём по одной системе: общий контакт, единая история работ и понятная отчётность.</p>
+      </div>
+      <div class="objects">
+        <div class="obj"><div class="viz" data-scene="cafe" data-cy="0.36" data-zoom="1.7"></div><div><b>Кафе и рестораны</b><span>Жироудаление, вытяжка, сантехника, клининг кухни</span></div></div>
+        <div class="obj"><div class="viz" data-scene="shop" data-cy="0.34" data-zoom="1.45"></div><div><b>Магазины и салоны</b><span>Витрины, двери, освещение</span></div></div>
+        <div class="obj"><div class="viz" data-scene="warehouse" data-cy="0.36" data-zoom="1.6"></div><div><b>Склады и ПВЗ</b><span>Ворота, свет, уборка, профилактика</span></div></div>
+        <div class="obj"><div class="viz" data-scene="office" data-cy="0.34" data-zoom="1.3"></div><div><b>Офисы</b><span>Заявки сотрудников, ремонт, уборка</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUDIENCE ============ -->
+  <section class="section" id="audience" aria-labelledby="aud-h" style="padding-bottom: 0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Для кого</span>
+          <h2 class="h2" id="aud-h">Два формата работы</h2>
+        </div>
+        <p>Собственнику нужен стабильный доход и порядок на объекте. Арендатору нужно, чтобы помещение работало. Задачи разные, поэтому и услуги с условиями разные.</p>
+      </div>
+      <div class="aud" data-aud>
+        <button type="button" data-for="owner" aria-pressed="true" aria-controls="owner">
+          <span class="k">Собственнику помещения <i aria-hidden="true"></i></span>
+          <strong>Сдадим и будем вести объект</strong>
+          <span class="d">Поиск арендаторов, переговоры, эксплуатация, выплаты и отчёты.</span>
+        </button>
+        <button type="button" data-for="tenant" aria-pressed="false" aria-controls="tenant">
+          <span class="k">Арендатору помещения <i aria-hidden="true"></i></span>
+          <strong>Возьмём на себя эксплуатацию</strong>
+          <span class="d">Заявки, подрядчики, клининг, жироудаление и профилактика по одной системе.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OWNER ============ -->
+  <div class="panel" data-panel="owner" id="owner">
+    <section class="section" aria-labelledby="own-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Собственнику</span>
+            <h2 class="h2" id="own-h">Внешний отдел аренды и эксплуатации</h2>
+          </div>
+          <p>Вы владеете помещением. Мы занимаемся его операционной частью: арендаторы, ремонты, подрядчики и деньги.</p>
+        </div>
+        <ul class="svc">
+          <li class="card"><b>Поиск арендаторов</b><span>Объявления, показы, первичный отбор и проверка кандидатов.</span></li>
+          <li class="card"><b>Переговоры об условиях</b><span>Ставка, сроки, зоны ответственности. Договариваемся в ваших интересах.</span></li>
+          <li class="card"><b>Передача по акту</b><span>Подготовка помещения и передача арендатору с фотофиксацией.</span></li>
+          <li class="card"><b>Контроль платежей</b><span>Следим за поступлением аренды и переводим вам с отчётом.</span></li>
+          <li class="card"><b>Заявки арендаторов</b><span>В согласованном объёме: от двери и замка до сантехники.</span></li>
+          <li class="card"><b>Инженерные вопросы</b><span>Через профильных подрядчиков с допусками, под нашим контролем.</span></li>
+          <li class="card"><b>Между арендаторами</b><span>Приёмка, клининг, мелкий ремонт и показы новым арендаторам.</span></li>
+          <li class="card"><b>Жироудаление в общепите</b><span>Жироуловители, зонты, фильтры и вентканалы по графику.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section band-deep" aria-labelledby="money-h">
+      <div class="wrap money-grid">
+        <div class="money-text">
+          <span class="eyebrow">Выплаты</span>
+          <h2 class="h2" id="money-h">Аренда приходит вам с отчётом</h2>
+          <ol class="flow">
+            <li><span>01</span>Арендатор оплачивает аренду</li>
+            <li><span>02</span>Мы сверяем поступление</li>
+            <li><span>03</span>Удерживаем вознаграждение и согласованные расходы</li>
+            <li><span>04</span>Переводим остаток вам и присылаем отчёт</li>
+          </ol>
+        </div>
+        <article class="card statement" data-statement>
+          <div class="st-top"><h3>Помещение под кафе, 120 м²</h3><span class="meta">Отчёт собственнику<br>Октябрь 2026</span></div>
+          <ul class="st-rows">
+            <li data-v="280000"><span class="what">Аренда за октябрь</span><span class="note">поступила 1 октября</span><span class="sum">+280&nbsp;000&nbsp;₽</span></li>
+            <li data-v="-16800"><span class="what">Вознаграждение управляющего, 6%</span><span class="note">по договору</span><span class="sum minus">−16&nbsp;800&nbsp;₽</span></li>
+            <li data-v="-9500"><span class="what">Плановая очистка жироуловителя</span><span class="note">акт и фото в отчёте</span><span class="sum minus">−9&nbsp;500&nbsp;₽</span></li>
+          </ul>
+          <div class="st-total">
+            <div class="label"><b>Перечислено собственнику</b><span>5 октября</span></div>
+            <div class="amount" data-total>253&nbsp;700&nbsp;₽</div>
+          </div>
+          <p class="st-note">Пример расчёта. Процент и лимиты расходов фиксируются в договоре.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Старт</span>
+            <h2 class="h2" id="start-h">Как передать объект</h2>
+          </div>
+          <p>От первого разговора до регулярной работы проходит один пилотный цикл. За это время вы видите отчёты и экономику на реальных цифрах.</p>
+        </div>
+        <div class="timeline" data-timeline style="--n:4" role="list">
+          <span class="bar" aria-hidden="true"></span>
+          <div class="ti" role="listitem"><span class="t-k">01</span><h3>Знакомство</h3><p>Осматриваем объект, разбираем задачи, договоры и текущих арендаторов.</p></div>
+          <div class="ti" role="listitem"><span class="t-k">02</span><h3>Договор</h3><p>Фиксируем зоны ответственности, лимит расходов и стандарт обслуживания.</p></div>
+          <div class="ti" role="listitem"><span class="t-k">03</span><h3>Пилот</h3><p>1–2 месяца работы с отчётностью. Проверяем объём задач и стоимость.</p></div>
+          <div class="ti" role="listitem"><span class="t-k">04</span><h3>Управление</h3><p>Регулярная работа, ежемесячные выплаты и отчёты по объекту.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ TENANT ============ -->
+  <div class="panel" data-panel="tenant" id="tenant">
+    <section class="section" aria-labelledby="ten-h">
+      <div class="wrap split">
+        <div class="viz vizbox" data-scene="network" data-cy="0.5" data-zoom="1.25"></div>
+        <div>
+          <span class="eyebrow">Арендатору</span>
+          <h2 class="statement-line" id="ten-h">Вы занимаетесь бизнесом. <em>Мы — помещением.</em></h2>
+          <p class="lead">Один внешний управляющий вместо десятков подрядчиков. Принимаем заявки, организуем мастеров, контролируем выполнение и присылаем понятный результат.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0" aria-labelledby="tsvc-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Что входит</span>
+            <h2 class="h2" id="tsvc-h">Эксплуатация по одной системе</h2>
+          </div>
+          <p>Для одного помещения или сети: салонов, магазинов, офисов, ПВЗ, складов и точек общепита.</p>
+        </div>
+        <ul class="svc">
+          <li class="card"><b>Приём заявок</b><span>Один контакт для всех точек, в мессенджере или по телефону.</span></li>
+          <li class="card"><b>Подбор подрядчиков</b><span>Из проверенной базы, с согласованием цены и сроков.</span></li>
+          <li class="card"><b>Сантехника и электрика</b><span>Силами профильных мастеров в пределах их компетенции.</span></li>
+          <li class="card"><b>Двери, замки, ремонт</b><span>Мелкий ремонт, хозяйственные и эксплуатационные работы.</span></li>
+          <li class="card"><b>Клининг</b><span>Поддерживающая и генеральная уборка, уборка после ремонта.</span></li>
+          <li class="card"><b>Жироудаление</b><span>Жироуловители, вытяжные зонты, фильтры и вентканалы.</span></li>
+          <li class="card"><b>Профилактика</b><span>Плановое обслуживание по графику, без аварийного режима.</span></li>
+          <li class="card"><b>Контроль и отчёт</b><span>Доступ, приёмка, фотоотчёт, акт и история расходов.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0" aria-labelledby="tstd-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">Стандарт обслуживания</span>
+            <h2 class="h2" id="tstd-h">Стандарт выбираете один раз</h2>
+          </div>
+          <p>Эконом или Оптимальный. Дальше обычные работы мы организуем сами в пределах бюджета. Выберите ситуацию и посмотрите, как мы её закроем.</p>
+        </div>
+        <div class="std-grid">
+          <div class="picker" data-picker>
+            <fieldset>
+              <legend>Что случилось</legend>
+              <label class="opt"><input type="radio" name="tcase" value="power" id="tc-power" data-case checked><span>Выбило автомат, в зале нет света <small>Кафе</small></span></label>
+              <label class="opt"><input type="radio" name="tcase" value="grease" id="tc-grease" data-case><span>Переполнен жироуловитель <small>Кафе</small></span></label>
+              <label class="opt"><input type="radio" name="tcase" value="door" id="tc-door" data-case><span>Не закрывается входная дверь <small>Магазин</small></span></label>
+              <label class="opt"><input type="radio" name="tcase" value="clean" id="tc-clean" data-case><span>Нужна уборка после ремонта <small>Офис</small></span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Ваш стандарт</legend>
+              <div class="seg2">
+                <label class="opt"><input type="radio" name="tstd" value="eco" id="ts-eco" data-std checked><span>Эконом</span></label>
+                <label class="opt"><input type="radio" name="tstd" value="opt" id="ts-opt" data-std><span>Оптимальный</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <article class="card ticket" data-ticket aria-live="polite">
+            <div class="t-top"><h3 data-t-title>Выбило автомат, в зале кафе нет света</h3><span class="meta" data-t-no>Заявка</span></div>
+            <dl class="t-rows">
+              <div><dt>Стандарт</dt><dd data-t-std>Эконом: разумное восстановление работоспособности с минимально необходимыми затратами.</dd></div>
+              <div><dt>Что сделаем</dt><dd data-t-what>Находим причину, восстанавливаем питание, меняем неисправный автомат.</dd></div>
+              <div><dt>Кто выполнит</dt><dd data-t-who>Электрик с допуском. Приезд согласуем с вашей сменой.</dd></div>
+              <div><dt>Согласование</dt><dd data-t-ok>В пределах лимита, без отдельного согласования.</dd></div>
+              <div><dt>Вы получите</dt><dd>Фото до и после, акт выполненных работ и запись в истории объекта.</dd></div>
+            </dl>
+            <div class="t-foot"><span class="closed">Вопрос закрыт</span><a class="link" href="#contact">Получить расчёт <span class="arr" aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ TERMS (both) ============ -->
+  <section class="section band-platinum" id="terms" aria-labelledby="terms-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Условия</span>
+          <h2 class="h2" id="terms-h">Условия и стоимость</h2>
+        </div>
+        <p>Плата за управление идёт на работу управляющего. Материалы и работы подрядчиков оплачиваются по факту, с чеками и актами.</p>
+      </div>
+      <div class="terms2">
+        <article class="card">
+          <span class="k">Собственнику помещения</span>
+          <div class="fig num">5–10%<small>от аренды</small></div>
+          <dl class="spec">
+            <div><dt>Вознаграждение</dt><dd><b>От фактической арендной платы</b><span>С минимальным платежом за объект</span></dd></div>
+            <div><dt>Поиск арендатора</dt><dd><b>Оплачивается отдельно</b><span>Разовый платёж за найденного арендатора</span></dd></div>
+            <div><dt>Материалы и подрядчики</dt><dd><b>По факту</b><span>С чеками и актами, без скрытой наценки</span></dd></div>
+            <div><dt>Лимит расходов</dt><dd><b>Согласуем заранее</b><span>Крупные траты только после вашего согласия</span></dd></div>
+            <div><dt>Стандарт</dt><dd><b>Эконом или Оптимальный</b><span>Выбирается один раз до начала работы</span></dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <span class="k">Арендатору помещения</span>
+          <div class="fig-text">Абонемент<br><span class="muted">+ работы по факту</span></div>
+          <dl class="spec">
+            <div><dt>Абонентская плата</dt><dd><b>За объект или сеть точек</b><span>Считаем после знакомства с объектом и объёмом задач</span></dd></div>
+            <div><dt>Работы и материалы</dt><dd><b>По факту</b><span>С чеками, актами и фотоотчётом</span></dd></div>
+            <div><dt>Мелкие работы</dt><dd><b>Без согласований</b><span>В пределах лимита и выбранного стандарта</span></dd></div>
+            <div><dt>Крупные расходы</dt><dd><b>Отдельная смета</b><span>Нестандартные и выходящие за лимит работы</span></dd></div>
+            <div><dt>История</dt><dd><b>По каждой точке</b><span>Что делали, когда, кто и за сколько</span></dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="eyebrow">Вопросы</span>
+        <h2 class="h2" id="faq-h">Вопросы и границы</h2>
+      </div>
+      <div class="faq-list">
+        <details open><summary>Вы сами отвечаете за инженерные системы?<i aria-hidden="true"></i></summary><p>Нет, и не обещаем этого. Специализированные системы обслуживают профильные подрядчики с допусками. Мы их подбираем, организуем работу и контролируем результат. Зоны ответственности закрепляем в договоре.</p></details>
+        <details><summary>Нужно ли согласовывать каждую работу?<i aria-hidden="true"></i></summary><p>Нет. Мы договариваемся о лимите самостоятельных расходов на мелкие работы и действуем в его пределах. Крупные, нестандартные или выходящие за лимит расходы согласуем заранее.</p></details>
+        <details><summary>Чем Эконом отличается от Оптимального?<i aria-hidden="true"></i></summary><p>Эконом: разумное восстановление работоспособности с минимально необходимыми затратами. Оптимальный: приоритет надёжности, ресурса, внешнего вида и снижения повторных расходов.</p></details>
+        <details><summary>Можно передать сеть точек?<i aria-hidden="true"></i></summary><p>Да. Сеть ведём по одной системе: один контакт, общая история работ и отчётность по каждой точке. Начать можно с пилота на 3–5 объектах.</p></details>
+        <details><summary>Как я узнаю, что работа сделана?<i aria-hidden="true"></i></summary><p>По каждой заявке вы получаете фотоотчёт, акт и запись в истории объекта: что делали, когда, кто и за сколько.</p></details>
+        <details><summary>Кто платит за поиск арендатора?<i aria-hidden="true"></i></summary><p>Собственник, отдельно от ежемесячного вознаграждения за управление.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEXT ============ -->
+  <section class="section--tight" style="padding-top: 0" aria-label="Другое направление">
+    <div class="wrap">
+      <a class="next" href="residential.html" style="--next-acc: var(--champagne)">
+        <div class="viz" data-scene="residential" data-cx="0.74" data-cy="0.52" data-cxm="0.6" data-zoom="0.9"></div>
+        <div>
+          <span class="eyebrow">Другое направление</span>
+          <h2>Жилая недвижимость</h2>
+          <span class="go">Квартиры и загородные дома <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="card contact-card">
+        <div class="contact-text">
+          <span class="eyebrow">Заявка</span>
+          <h2 class="h2" id="contact-h">Расскажите об объекте</h2>
+          <p class="lead">Перезвоним в рабочее время, уточним детали и предложим формат и стоимость управления.</p>
+          <dl class="contact-lines">
+            <div><dt>Телефон</dt><dd>Номер добавим при запуске</dd></div>
+            <div><dt>Мессенджеры</dt><dd>Telegram, WhatsApp</dd></div>
+            <div><dt>Почта</dt><dd>hello@mrwolf.example</dd></div>
+          </dl>
+        </div>
+        <form class="form" data-form novalidate>
+          <div class="field"><label for="f-name">Как к вам обращаться</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" data-err="name"></span></div>
+          <div class="field"><label for="f-contact">Телефон или Telegram</label><input id="f-contact" name="contact" type="text" autocomplete="tel" required><span class="err" data-err="contact"></span></div>
+          <div class="field"><label for="f-role">Кто вы</label>
+            <select id="f-role" name="role">
+            <option>Собственник квартиры или дома</option>
+            <option selected>Собственник коммерческого помещения</option>
+            <option>Арендатор коммерческого помещения</option>
+            <option>Другое</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-msg">Коротко об объекте и задаче</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
+          <button class="btn" type="submit">Получить расчёт <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-status" data-status role="status"></p>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-brand data-fit aria-hidden="true">Mr. Wolf</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand-name" data-brand>Mr. Wolf</span>
+        <p>Управление коммерческой и жилой недвижимостью. Один ответственный вместо десятков подрядчиков.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Разделы в подвале">
+        <div><h4>Коммерческая</h4><a href="commercial.html#owner">Собственникам</a><a href="commercial.html#tenant">Арендаторам</a><a href="commercial.html#terms">Условия</a></div>
+        <div><h4>Жилая</h4><a href="residential.html">Сдача под ключ</a><a href="residential.html#money">Выплаты</a><a href="residential.html#terms">Условия</a></div>
+        <div><h4>Компания</h4><a href="index.html">Главная</a><a href="#contact">Заявка</a></div>
+      </nav>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> <span data-brand>Mr. Wolf</span></span><span>Управление недвижимостью</span></div>
+  </div>
+</footer>
+<script src="assets/viz.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

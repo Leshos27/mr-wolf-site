@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. Wolf — жилая недвижимость</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Управление квартирами и загородными домами: поиск жильцов, заявки, клининг, ежемесячные выплаты собственнику с отчётом.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/colors.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-residential">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-head" id="head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html" aria-label="На главную"><span class="brand-name" data-brand>Mr. Wolf</span><span class="brand-sub">Управление недвижимостью</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="commercial.html">Коммерческая</a>
+      <a href="residential.html" aria-current="page">Жилая</a>
+      <a href="#terms">Условия</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="btn btn--sm head-cta" href="#contact">Получить расчёт</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="bars" aria-hidden="true"></span><span data-menu-label>Меню</span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="index.html">Главная</a>
+  <a href="commercial.html">Коммерческая</a>
+  <a href="residential.html" aria-current="page">Жилая</a>
+  <a href="#terms">Условия</a>
+  <a href="#contact">Контакты</a>
+  <a class="btn" href="#contact">Получить расчёт</a>
+</div>
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="p-hero" aria-labelledby="hero-h">
+    <div class="viz" data-scene="residential" data-cx="0.72" data-cy="0.36" data-cxm="0.5" data-cym="0.26" data-zoom="0.95"></div>
+    <div class="wrap p-hero-grid">
+      <div class="p-hero-text">
+        <a class="crumb rise" href="index.html"><span aria-hidden="true">←</span> Главная</a>
+        <span class="eyebrow rise" style="--i:1">Жилая недвижимость</span>
+        <h1 class="rise" id="hero-h" style="--i:2">Управление жилой недвижимостью</h1>
+        <p class="lead rise" style="--i:3">Квартиры и загородные дома. Мы находим жильцов, решаем их вопросы, организуем ремонт и клининг, а каждый месяц переводим вам аренду с отчётом.</p>
+        <div class="p-hero-actions rise" style="--i:4">
+          <a class="btn" href="#contact">Получить расчёт <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#cycle">Как это устроено</a>
+        </div>
+      </div>
+      <dl class="p-hero-side rise" style="--i:5">
+        <div><dt>Вознаграждение</dt><dd>5–10% от аренды</dd></div>
+        <div><dt>Выплаты</dt><dd>Каждый месяц</dd></div>
+        <div><dt>Отчёт</dt><dd>Фото, акты, чеки</dd></div>
+        <div><dt>Объекты</dt><dd>Квартиры и дома</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ FORMATS ============ -->
+  <section class="section" aria-labelledby="fmt-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Форматы</span>
+          <h2 class="h2" id="fmt-h">Два формата управления</h2>
+        </div>
+        <p>Сдаёте жильё или держите его для себя: в обоих случаях за объектом смотрит один ответственный управляющий.</p>
+      </div>
+      <div class="formats">
+        <article class="card format">
+          <span class="tag-main">Основной формат</span>
+          <h3>Сдача в аренду под ключ</h3>
+          <p>Для тех, кто хочет получать доход от квартиры или дома и не заниматься жильцами.</p>
+          <ul>
+            <li>Поиск и проверка жильцов</li>
+            <li>Договор, опись имущества, передача ключей</li>
+            <li>Контроль оплаты и ежемесячные выплаты</li>
+            <li>Заявки жильцов: сантехника, электрика, техника</li>
+            <li>Клининг и мелкий ремонт между жильцами</li>
+          </ul>
+        </article>
+        <article class="card format">
+          <h3>Сопровождение без сдачи</h3>
+          <p>Для пустующей квартиры или загородного дома: присмотр, обслуживание и порядок, пока вас нет.</p>
+          <ul>
+            <li>Плановые визиты с фотоотчётом</li>
+            <li>Сезонное обслуживание загородного дома</li>
+            <li>Ремонт и клининг по необходимости</li>
+            <li>Решение срочных вопросов</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CYCLE ============ -->
+  <section class="section" id="cycle" style="padding-top: 0" aria-labelledby="cycle-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Цикл аренды</span>
+          <h2 class="h2" id="cycle-h">От подготовки до выезда жильцов</h2>
+        </div>
+        <p>Каждый этап сдачи квартиры мы ведём сами. Вы получаете решения на согласование и деньги на счёт.</p>
+      </div>
+      <div class="timeline" data-timeline style="--n:6" role="list">
+        <span class="bar" aria-hidden="true"></span>
+        <div class="ti" role="listitem"><span class="t-k">01</span><h3>Подготовка</h3><p>Клининг, мелкий ремонт, фото для объявления.</p></div>
+        <div class="ti" role="listitem"><span class="t-k">02</span><h3>Поиск</h3><p>Объявления, показы, проверка документов жильцов.</p></div>
+        <div class="ti" role="listitem"><span class="t-k">03</span><h3>Заселение</h3><p>Договор, опись имущества, акт и ключи.</p></div>
+        <div class="ti" role="listitem"><span class="t-k">04</span><h3>Проживание</h3><p>Заявки жильцов, контроль оплаты, плановые визиты.</p></div>
+        <div class="ti" role="listitem"><span class="t-k">05</span><h3>Выплаты</h3><p>Каждый месяц аренда и отчёт на ваш счёт.</p></div>
+        <div class="ti" role="listitem"><span class="t-k">06</span><h3>Выезд</h3><p>Приёмка по описи и подготовка к следующим жильцам.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KEYS ============ -->
+  <section class="section--tight" style="padding-top: 0" aria-labelledby="keys-h">
+    <div class="wrap split">
+      <div class="viz vizbox" data-scene="house" data-cy="0.5" data-zoom="1.5"></div>
+      <div>
+        <span class="eyebrow">Один ответственный</span>
+        <h2 class="statement-line" id="keys-h">Ключи, жильцы и мастера <em>в одних руках</em></h2>
+        <p class="lead">Жильцы пишут нам, а не вам. Мастеров находим, пускаем и принимаем работу мы. Вы узнаёте о вопросе, когда он уже решён.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONEY ============ -->
+  <section class="section band-deep" id="money" aria-labelledby="money-h">
+    <div class="wrap money-grid">
+      <div class="money-text">
+        <span class="eyebrow">Выплаты</span>
+        <h2 class="h2" id="money-h">Аренда приходит вам с отчётом</h2>
+        <ol class="flow">
+          <li><span>01</span>Жильцы оплачивают аренду</li>
+          <li><span>02</span>Мы сверяем поступление</li>
+          <li><span>03</span>Удерживаем вознаграждение и согласованные расходы</li>
+          <li><span>04</span>Переводим остаток вам и присылаем отчёт</li>
+        </ol>
+      </div>
+      <article class="card statement" data-statement>
+        <div class="st-top"><h3>Квартира, 2 комнаты</h3><span class="meta">Отчёт собственнику<br>Октябрь 2026</span></div>
+        <ul class="st-rows">
+          <li data-v="95000"><span class="what">Аренда за октябрь</span><span class="note">поступила 3 октября</span><span class="sum">+95&nbsp;000&nbsp;₽</span></li>
+          <li data-v="-6650"><span class="what">Вознаграждение управляющего, 7%</span><span class="note">по договору</span><span class="sum minus">−6&nbsp;650&nbsp;₽</span></li>
+          <li data-v="-2400"><span class="what">Замена картриджа смесителя</span><span class="note">чек, акт и фото в отчёте</span><span class="sum minus">−2&nbsp;400&nbsp;₽</span></li>
+        </ul>
+        <div class="st-total">
+          <div class="label"><b>Перечислено собственнику</b><span>5 октября</span></div>
+          <div class="amount" data-total>85&nbsp;950&nbsp;₽</div>
+        </div>
+        <p class="st-note">Пример расчёта. Процент и лимиты расходов фиксируются в договоре.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ STANDARDS ============ -->
+  <section class="section" aria-labelledby="std-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Стандарт обслуживания</span>
+          <h2 class="h2" id="std-h">Стандарт выбираете один раз</h2>
+        </div>
+        <p>Эконом или Оптимальный. Дальше обычные работы мы организуем сами в пределах бюджета. Выберите ситуацию и посмотрите, как мы её закроем.</p>
+      </div>
+      <div class="std-grid">
+        <div class="picker" data-picker>
+          <fieldset>
+            <legend>Что случилось</legend>
+            <label class="opt"><input type="radio" name="rcase" value="tap" id="rc-tap" data-case checked><span>Течёт смеситель <small>Квартира</small></span></label>
+            <label class="opt"><input type="radio" name="rcase" value="washer" id="rc-washer" data-case><span>Сломалась стиральная машина <small>Квартира</small></span></label>
+            <label class="opt"><input type="radio" name="rcase" value="vacant" id="rc-vacant" data-case><span>Жильцы съехали, пора сдавать <small>Квартира</small></span></label>
+            <label class="opt"><input type="radio" name="rcase" value="winter" id="rc-winter" data-case><span>Дом нужно подготовить к зиме <small>Дом</small></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Ваш стандарт</legend>
+            <div class="seg2">
+              <label class="opt"><input type="radio" name="rstd" value="eco" id="rs-eco" data-std checked><span>Эконом</span></label>
+              <label class="opt"><input type="radio" name="rstd" value="opt" id="rs-opt" data-std><span>Оптимальный</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <article class="card ticket" data-ticket aria-live="polite">
+          <div class="t-top"><h3 data-t-title>Течёт смеситель в квартире</h3><span class="meta" data-t-no>Заявка</span></div>
+          <dl class="t-rows">
+            <div><dt>Стандарт</dt><dd data-t-std>Эконом: разумное восстановление работоспособности с минимально необходимыми затратами.</dd></div>
+            <div><dt>Что сделаем</dt><dd data-t-what>Устраняем течь: меняем картридж или прокладки, подтягиваем соединения.</dd></div>
+            <div><dt>Кто выполнит</dt><dd data-t-who>Сантехник из проверенной базы. Время визита согласуем с жильцами.</dd></div>
+            <div><dt>Согласование</dt><dd data-t-ok>Обычная работа в пределах лимита, без отдельного согласования.</dd></div>
+            <div><dt>Вы получите</dt><dd>Фото до и после, акт выполненных работ и запись в истории объекта.</dd></div>
+          </dl>
+          <div class="t-foot"><span class="closed">Вопрос закрыт</span><a class="link" href="#contact">Получить расчёт <span class="arr" aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TERMS ============ -->
+  <section class="section band-platinum" id="terms" aria-labelledby="terms-h">
+    <div class="wrap spec-grid">
+      <div class="spec-hero">
+        <span class="eyebrow">Условия</span>
+        <div class="fig num">5–10%<small>от аренды</small></div>
+        <p>Процент от фактически полученной арендной платы. Точная ставка зависит от объекта и объёма задач.</p>
+        <div><a class="btn" href="#contact">Получить расчёт <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Вознаграждение</dt><dd><b>5–10% от фактической арендной платы</b><span>С минимальным платежом за объект</span></dd></div>
+        <div><dt>Поиск жильцов</dt><dd><b>Оплачивается отдельно</b><span>Разовый платёж за найденных жильцов</span></dd></div>
+        <div><dt>Сопровождение без сдачи</dt><dd><b>Ежемесячная плата</b><span>Зависит от объекта и частоты визитов</span></dd></div>
+        <div><dt>Ремонт, клининг, материалы</dt><dd><b>По факту</b><span>С чеками и актами, без скрытой наценки</span></dd></div>
+        <div><dt>Лимит расходов</dt><dd><b>Согласуем заранее</b><span>Крупные траты только после вашего согласия</span></dd></div>
+        <div><dt>Стандарт</dt><dd><b>Эконом или Оптимальный</b><span>Выбирается один раз до начала работы</span></dd></div>
+        <div><dt>Выплаты</dt><dd><b>Ежемесячно, в дату из договора</b><span>С отчётом о поступлениях и расходах</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="eyebrow">Вопросы</span>
+        <h2 class="h2" id="faq-h">Частые вопросы</h2>
+      </div>
+      <div class="faq-list">
+        <details open><summary>Как и когда я получаю деньги?<i aria-hidden="true"></i></summary><p>Раз в месяц, в дату из договора. Мы переводим аренду за вычетом вознаграждения и согласованных расходов и присылаем отчёт: что поступило, что удержано и почему.</p></details>
+        <details><summary>Как вы выбираете жильцов?<i aria-hidden="true"></i></summary><p>Проводим показы сами, проверяем документы и обсуждаем с вами кандидатов до подписания договора. Заселяем по описи имущества с фотофиксацией.</p></details>
+        <details><summary>Нужно ли согласовывать каждую работу?<i aria-hidden="true"></i></summary><p>Нет. Мы договариваемся о лимите самостоятельных расходов на мелкие работы и действуем в его пределах. Крупные расходы согласуем с вами заранее.</p></details>
+        <details><summary>Чем Эконом отличается от Оптимального?<i aria-hidden="true"></i></summary><p>Эконом: разумное восстановление работоспособности с минимально необходимыми затратами. Оптимальный: приоритет надёжности, ресурса, внешнего вида и снижения повторных расходов.</p></details>
+        <details><summary>Как я узнаю, что работа сделана?<i aria-hidden="true"></i></summary><p>По каждой заявке вы получаете фотоотчёт, акт и запись в истории объекта: что делали, когда, кто и за сколько.</p></details>
+        <details><summary>Можно передать несколько квартир?<i aria-hidden="true"></i></summary><p>Да. Несколько квартир и домов ведём по одной системе: один контакт, общая отчётность. Начать можно с пилота на 1–2 месяца.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEXT ============ -->
+  <section class="section--tight" style="padding-top: 0" aria-label="Другое направление">
+    <div class="wrap">
+      <a class="next" href="commercial.html" style="--next-acc: var(--steel)">
+        <div class="viz" data-scene="commercial" data-cx="0.74" data-cy="0.55" data-cxm="0.6" data-zoom="0.85"></div>
+        <div>
+          <span class="eyebrow">Другое направление</span>
+          <h2>Коммерческая недвижимость</h2>
+          <span class="go">Для собственников и арендаторов <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="card contact-card">
+        <div class="contact-text">
+          <span class="eyebrow">Заявка</span>
+          <h2 class="h2" id="contact-h">Расскажите об объекте</h2>
+          <p class="lead">Перезвоним в рабочее время, уточним детали и предложим формат и стоимость управления.</p>
+          <dl class="contact-lines">
+            <div><dt>Телефон</dt><dd>Номер добавим при запуске</dd></div>
+            <div><dt>Мессенджеры</dt><dd>Telegram, WhatsApp</dd></div>
+            <div><dt>Почта</dt><dd>hello@mrwolf.example</dd></div>
+          </dl>
+        </div>
+        <form class="form" data-form novalidate>
+          <div class="field"><label for="f-name">Как к вам обращаться</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" data-err="name"></span></div>
+          <div class="field"><label for="f-contact">Телефон или Telegram</label><input id="f-contact" name="contact" type="text" autocomplete="tel" required><span class="err" data-err="contact"></span></div>
+          <div class="field"><label for="f-role">Кто вы</label>
+            <select id="f-role" name="role">
+            <option selected>Собственник квартиры или дома</option>
+            <option>Собственник коммерческого помещения</option>
+            <option>Арендатор коммерческого помещения</option>
+            <option>Другое</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-msg">Коротко об объекте и задаче</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
+          <button class="btn" type="submit">Получить расчёт <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-status" data-status role="status"></p>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-brand data-fit aria-hidden="true">Mr. Wolf</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand-name" data-brand>Mr. Wolf</span>
+        <p>Управление коммерческой и жилой недвижимостью. Один ответственный вместо десятков подрядчиков.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Разделы в подвале">
+        <div><h4>Коммерческая</h4><a href="commercial.html#owner">Собственникам</a><a href="commercial.html#tenant">Арендаторам</a><a href="commercial.html#terms">Условия</a></div>
+        <div><h4>Жилая</h4><a href="residential.html">Сдача под ключ</a><a href="residential.html#money">Выплаты</a><a href="residential.html#terms">Условия</a></div>
+        <div><h4>Компания</h4><a href="index.html">Главная</a><a href="#contact">Заявка</a></div>
+      </nav>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> <span data-brand>Mr. Wolf</span></span><span>Управление недвижимостью</span></div>
+  </div>
+</footer>
+<script src="assets/viz.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
