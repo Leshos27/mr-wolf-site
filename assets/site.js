@@ -63,7 +63,7 @@
     root.classList.add('intro-on');
     const ov = document.createElement('div');
     ov.className = 'intro';
-    ov.innerHTML = '<canvas aria-hidden="true"></canvas><div class="intro-mark" aria-hidden="true"></div><button class="intro-skip" type="button">Пропустить</button>';
+    ov.innerHTML = '<canvas aria-hidden="true"></canvas><div class="intro-mark" aria-hidden="true"></div>';
     $('.intro-mark', ov).textContent = BRAND;
     document.body.appendChild(ov);
     const cv = $('canvas', ov), ctx = cv.getContext('2d');
@@ -141,8 +141,7 @@
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    $('.intro-skip', ov).addEventListener('click', finish);
-    ov.addEventListener('click', (e) => { if (e.target === cv) finish(); });
+    ov.addEventListener('click', finish);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); }, { once: true });
     setTimeout(finish, DUR + 1500); // safety net
   }
@@ -158,8 +157,9 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   /* ---------- 5. Tiles: light follows the pointer; a launch into the page ---------- */
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   $$('.tile').forEach((tile) => {
-    tile.addEventListener('pointermove', (e) => {
+    if (finePointer) tile.addEventListener('pointermove', (e) => {
       const r = tile.getBoundingClientRect();
       tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
       tile.style.setProperty('--my', `${e.clientY - r.top}px`);
@@ -202,9 +202,40 @@
     };
     btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.for, false, true)));
     $$('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.goto, true, true); }));
+    // links to #owner / #tenant on this same page (footer, header) switch the view instead of doing nothing
+    $$('a[href*="#owner"], a[href*="#tenant"]').forEach((a) => {
+      if (a.hasAttribute('data-goto')) return;
+      a.addEventListener('click', (e) => {
+        if (a.pathname !== location.pathname) return;
+        e.preventDefault();
+        show(a.hash.slice(1), true, true);
+      });
+    });
+    window.addEventListener('hashchange', () => {
+      const k = location.hash.slice(1);
+      if (k === 'owner' || k === 'tenant') show(k, true, false);
+    });
     const fromHash = location.hash.replace('#', '');
     if (fromHash === 'tenant' || fromHash === 'owner') { show(fromHash, false, false); setTimeout(() => $('#audience').scrollIntoView(), 60); }
     else show('owner', false, false);
+  }
+
+  /* ---------- 6b. Reveal on scroll: a short fade with a small rise ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const SEL = ['.sec-head > *', '.pillar', '.svc > li', '.obj', '.aud > button', '.money-text', '.statement', '.timeline',
+      '.formats > .format', '.terms2 > .card', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
+      '.split > *', '.next', '.price-foot', '.foot-grid > *'];
+    const els = $$(SEL.join(','));
+    els.forEach((el) => {
+      el.classList.add('rv');
+      const sibs = [...el.parentElement.children].filter((c) => els.includes(c));
+      el.style.setProperty('--rv-i', Math.min(6, sibs.indexOf(el)));
+    });
+    document.documentElement.classList.add('rv-ready');
+    const rio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((el) => rio.observe(el));
   }
 
   /* ---------- 7. Owner statement ---------- */

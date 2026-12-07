@@ -28,8 +28,8 @@
 .h2, .p-hero h1, .gate-head h1, .tile h2, .next h2, .format h3, .spec-hero .fig, .terms2 .fig, .terms2 .fig-text, .st-total .amount {
   background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.metal { background: linear-gradient(100deg, #8E959F 0%, #FFFFFF 30%, #C9CED5 50%, #FFFFFF 70%, #8E959F 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s var(--ease-io) 1.5s infinite; }
-@keyframes sheen { 0%, 60% { background-position: 100% 0; } 100% { background-position: -120% 0; } }
+.metal { background: linear-gradient(180deg, #FFFFFF 0%, #DDE2E8 55%, #A9B0BA 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gate-head h1 .metal { background: linear-gradient(90deg, var(--sapphire-soft) 0%, #EEF1F4 50%, var(--bronze-soft) 100%); -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-background-clip: text; background-clip: text; }
 .statement-line em, .h2 em { -webkit-text-fill-color: currentColor; }
 
 /* ---------- silver buttons with a passing light ---------- */
@@ -43,11 +43,11 @@
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.95), transparent); transform: skewX(-20deg);
   transition: left 700ms var(--ease);
 }
-.btn:hover { background: var(--metal-btn); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 14px 34px -12px rgba(210, 220, 235, 0.7); }
-.btn:hover::after { left: 120%; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--metal-btn); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 14px 34px -12px rgba(210, 220, 235, 0.7); } }
+@media (hover: hover) and (pointer: fine) { .btn:hover::after { left: 120%; } }
 .btn--ghost { background: rgba(255, 255, 255, 0.03); color: var(--text); border-color: rgba(220, 226, 234, 0.35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
 .btn--ghost::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.18), transparent); }
-.btn--ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(230, 235, 240, 0.7); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .btn--ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(230, 235, 240, 0.7); box-shadow: none; } }
 .tile-go i, .next .go i { background: var(--metal-btn); box-shadow: inset 0 1px 0 #fff; }
 
 /* ---------- brushed-silver edges on cards ---------- */
@@ -139,7 +139,6 @@
 .foot-mark { width: max-content; font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; line-height: 0.9; white-space: nowrap; font-size: 14vw; margin-bottom: clamp(36px, 5vw, 64px);
   background: linear-gradient(180deg, #F4F6F8 0%, #AEB5BF 55%, rgba(120, 128, 140, 0.25) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-@media (prefers-reduced-motion: reduce) { .metal { animation: none; } }
 
 .spec-hero .fig { font-size: clamp(3.5rem, 1.4rem + 6vw, 7.5rem); white-space: nowrap; }
 
@@ -171,4 +170,34 @@
 @media (max-width: 960px) {
   .split > .vizbox, .split > .vizbox + div, .split--rev > .vizbox, .split--rev > div:not(.vizbox) { grid-column: 1 / -1; grid-row: auto; }
 }
-@media (max-width: 640px) { .tile { min-height: 620px; } }
+
+/* ---------- reveal on scroll: a short fade with a small rise ---------- */
+@keyframes rvIn { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+.rv-ready .rv { opacity: 0; }
+.rv-ready .rv.in { animation: rvIn 900ms var(--ease) both; animation-delay: calc(var(--rv-i, 0) * 90ms); }
+
+/* ---------- tablet & phone: tiles become cards with their own stage for the scene ---------- */
+@media (max-width: 960px) {
+  .tiles { height: auto; flex-direction: column; gap: 16px; }
+  .tile { min-height: 0; flex: none; justify-content: flex-start; }
+  .tile::before, .tile::after { display: none; }
+  .tile .viz { position: relative; inset: auto; z-index: 0; height: min(72vw, 440px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .tile--com .viz { background: radial-gradient(75% 70% at 50% 58%, rgba(62, 116, 196, 0.32), transparent 70%), linear-gradient(180deg, #050913, #0A1222); }
+  .tile--res .viz { background: radial-gradient(75% 70% at 50% 58%, rgba(201, 162, 106, 0.30), transparent 70%), linear-gradient(180deg, #0B0805, #17110A); }
+  .tile-top { z-index: 2; top: 16px; left: 16px; right: 16px; }
+  .tile-body { padding: 22px 20px 24px; gap: 14px; }
+  .tile--com .tile-body { background: linear-gradient(180deg, #0A1222, #08101D); }
+  .tile--res .tile-body { background: linear-gradient(180deg, #17110A, #130E08); }
+  .tile h2 { font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem); }
+  .tile-foot { padding-top: 16px; }
+  .tile-go { width: 100%; justify-content: space-between; }
+  .tile { transition: transform 200ms var(--ease); }
+  .tile:active { transform: scale(0.985); }
+}
+
+/* ---------- phones & tablets: the page scene gets its own stage above the headline ---------- */
+@media (max-width: 960px) {
+  .p-hero { min-height: 0; padding-top: calc(72px + min(68vw, 460px)); }
+  .p-hero .viz { inset: 0 0 auto 0; height: calc(72px + min(76vw, 500px)); }
+  .p-hero::before { background: linear-gradient(0deg, var(--bg) 0%, var(--bg) calc(100% - 72px - min(76vw, 500px)), rgba(10, 11, 13, 0) calc(100% - 72px - min(48vw, 330px))); }
+}

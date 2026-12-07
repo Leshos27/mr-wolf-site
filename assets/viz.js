@@ -80,7 +80,12 @@
     const extent = Math.ceil(R + 3);
     const stars = Array.from({ length: 70 }, () => ({ x: rnd(), y: rnd(), r: rnd() * 1.2 + 0.2, p: rnd() * 6.28 }));
     const lit = new Map();
-    let W = 0, H = 0, DPR = 1, t0 = null, running = false, raf = 0, seen = false, hover = 0, px = 0, py = 0;
+    let W = 0, H = 0, DPR = 1, t0 = null, running = false, raf = 0, seen = false, hover = 0, px = 0, py = 0, tx = 0, ty = 0;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // only the opening scenes (tiles, page heroes) build from the ground; the rest arrive already built
+    const r0 = el.getBoundingClientRect();
+    const build = !!el.closest('.tile, .p-hero') && r0.top < window.innerHeight && r0.bottom > 0;
+    const OFF = build ? 0 : 6;
 
     const resize = () => {
       const r = el.getBoundingClientRect();
@@ -88,15 +93,15 @@
       W = Math.max(1, r.width); H = Math.max(1, r.height);
       cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      if (!running) draw(reduce ? 99 : (seen ? 99 : 0));
+      if (!running) draw(reduce || seen || !build ? 99 : 0);
     };
 
     const narrow = () => window.innerWidth < 961;
     const cam = (t) => {
       const cxF = parseFloat((narrow() && el.dataset.cxm) || el.dataset.cx || 0.5);
       const cyF = parseFloat((narrow() && el.dataset.cym) || el.dataset.cy || 0.5);
-      const zoom = parseFloat(el.dataset.zoom || 1) * (1 + hover * 0.05);
-      const yaw = 0.62 + (reduce ? 0 : 0.2 * Math.sin(t * 0.11)) + px * 0.28;
+      const zoom = parseFloat((narrow() && el.dataset.zoomm) || el.dataset.zoom || 1) * (1 + hover * 0.05);
+      const yaw = 0.62 + (reduce ? 0 : (fine ? 0.2 : 0.42) * Math.sin(t * (fine ? 0.11 : 0.16))) + px * 0.28;
       const pitch = 0.36 + py * 0.06;
       const D = R * 3.4 + maxH;
       const f = Math.min(W, H * 1.25) * 0.62 * zoom * D / (R * 2 + maxH * 0.6);
@@ -314,12 +319,13 @@
     }
 
     const loop = (now) => {
-      if (document.documentElement.classList.contains('intro-on')) { draw(0); if (running) raf = requestAnimationFrame(loop); return; }
       if (t0 === null) t0 = now;
       const host = el.closest('a, .tile, .next');
-      const target = host && host.matches(':hover') ? 1 : 0;
+      const target = fine && host && host.matches(':hover') ? 1 : 0;
       hover += (target - hover) * 0.08;
-      draw((now - t0) / 1000);
+      // the scene eases towards the pointer instead of jumping to it
+      px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+      draw((now - t0) / 1000 + OFF);
       if (running) raf = requestAnimationFrame(loop);
     };
     const start = () => { if (running || reduce) return; running = true; raf = requestAnimationFrame(loop); };
@@ -328,19 +334,21 @@
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(el); else window.addEventListener('resize', resize);
     resize();
     if (reduce) { draw(99); return; }
-    const r0 = el.getBoundingClientRect();
-    draw(r0.top < window.innerHeight && r0.bottom > 0 ? 0 : 99);
+    draw(build ? 0 : 99);
     const io = new IntersectionObserver((en) => en.forEach((e) => {
       if (e.isIntersecting) { seen = true; start(); } else stop();
     }), { threshold: 0.05 });
     io.observe(el);
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (seen) start(); });
-    const host = el.closest('a, section, .card') || el;
-    host.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      px = ((e.clientX - r.left) / r.width - 0.5); py = ((e.clientY - r.top) / r.height - 0.5);
-    });
-    host.addEventListener('pointerleave', () => { px = 0; py = 0; });
+    if (fine) {
+      const host = el.closest('.tile, .next, .obj') || el;
+      host.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        tx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+        ty = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+      });
+      host.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    }
   }
 
   const boot = () => document.querySelectorAll('.viz[data-scene]').forEach((el) => { try { Viz(el); } catch (e) { /* a scene failing leaves its dark ground */ } });
