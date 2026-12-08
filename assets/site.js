@@ -57,8 +57,13 @@
 
   /* ---------- 4. Intro: the tunnel launch (home page, once per visit) ---------- */
   const gate = $('[data-gate]');
-  if (gate && !reduce && !store.get('mw-intro-seen')) {
-    store.set('mw-intro-seen', '1');
+  // The tunnel plays on every fresh visit and on reload. It is skipped only when the visitor
+  // comes back to the home page from another page of this site (link or Back button).
+  const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  let fromInside = false;
+  try { fromInside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* no referrer */ }
+  const skipIntro = nav.type === 'back_forward' || (fromInside && nav.type !== 'reload');
+  if (gate && !reduce && !skipIntro) {
     const root = document.documentElement;
     root.classList.add('intro-on');
     const ov = document.createElement('div');
