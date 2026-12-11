@@ -54,8 +54,8 @@
         </div>
       </div>
       <dl class="p-hero-side rise" style="--i:5">
-        <div><dt>Собственникам</dt><dd>5–10% от аренды</dd></div>
-        <div><dt>Арендаторам</dt><dd>Абонентская плата</dd></div>
+        <div><dt>Для собственников</dt><dd>5–10% от аренды</dd></div>
+        <div><dt>Для арендаторов</dt><dd>Абонентская плата</dd></div>
         <div><dt>По каждой заявке</dt><dd>Фото и акт</dd></div>
         <div><dt>Старт</dt><dd>Пилот на 1–2 месяца</dd></div>
       </dl>
@@ -70,13 +70,21 @@
           <span class="eyebrow">Объекты</span>
           <h2 class="h2" id="obj-h">Помещения, которые мы ведём</h2>
         </div>
-        <p>Одно помещение или сеть точек ведём по одной системе: общий контакт, единая история работ и понятная отчётность.</p>
+        <p>Нажмите на тип помещения, чтобы увидеть, что мы чаще всего делаем на таких объектах. Одно помещение или сеть точек ведём по одной системе.</p>
       </div>
-      <div class="objects">
-        <div class="obj"><div class="viz" data-scene="cafe" data-cy="0.36" data-zoom="1.7" data-cym="0.3" data-zoomm="1.33"></div><div><b>Кафе и рестораны</b><span>Жироудаление, вытяжка, сантехника, клининг кухни</span></div></div>
-        <div class="obj"><div class="viz" data-scene="shop" data-cy="0.34" data-zoom="1.45" data-cym="0.3" data-zoomm="1.13"></div><div><b>Магазины и салоны</b><span>Витрины, двери, освещение</span></div></div>
-        <div class="obj"><div class="viz" data-scene="warehouse" data-cy="0.36" data-zoom="1.6" data-cym="0.3" data-zoomm="1.25"></div><div><b>Склады и ПВЗ</b><span>Ворота, свет, уборка, профилактика</span></div></div>
-        <div class="obj"><div class="viz" data-scene="office" data-cy="0.34" data-zoom="1.3" data-cym="0.3" data-zoomm="1.01"></div><div><b>Офисы</b><span>Заявки сотрудников, ремонт, уборка</span></div></div>
+      <div class="objects2" data-objects>
+        <div class="obj-row">
+          <article class="obj2 is-open" data-obj><div class="viz" data-scene="cafe" data-fit="h" data-cy="0.34" data-zoom="1.5" data-cym="0.36" data-zoomm="1.25"></div><button class="obj2-head" type="button" aria-expanded="true" aria-controls="o-cafe"><b>Кафе и рестораны</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-cafe"><li>Жироудаление: жироуловители, зонты, вентканалы</li><li>Вытяжка и вентиляция кухни</li><li>Сантехника и засоры</li><li>Электрика и освещение зала</li><li>Клининг кухни и зала</li><li>Дезинсекция и дератизация</li></ul></article>
+          <article class="obj2" data-obj><div class="viz" data-scene="shop" data-fit="h" data-cy="0.34" data-zoom="1.3" data-cym="0.36" data-zoomm="1.1"></div><button class="obj2-head" type="button" aria-expanded="false" aria-controls="o-shop"><b>Магазины и шоурумы</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-shop"><li>Мойка витрин и вывесок</li><li>Двери, замки, рольставни</li><li>Освещение и электрика</li><li>Поддерживающая уборка зала</li><li>Мелкий ремонт торгового зала</li><li>Обслуживание кондиционеров</li></ul></article>
+          <article class="obj2" data-obj><div class="viz" data-scene="salon" data-fit="h" data-cy="0.34" data-zoom="1.45" data-cym="0.36" data-zoomm="1.2"></div><button class="obj2-head" type="button" aria-expanded="false" aria-controls="o-salon"><b>Салоны красоты и студии</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-salon"><li>Сантехника у моек и раковин</li><li>Электрика под оборудование</li><li>Кондиционеры и вентиляция</li><li>Клининг рабочих зон</li><li>Мелкий ремонт и покраска</li><li>Двери и замки</li></ul></article>
+          <article class="obj2" data-obj><div class="viz" data-scene="office" data-fit="h" data-cy="0.34" data-zoom="1.15" data-cym="0.36" data-zoomm="1"></div><button class="obj2-head" type="button" aria-expanded="false" aria-controls="o-office"><b>Офисы и бизнес-центры</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-office"><li>Промышленный альпинизм: мойка окон и фасадов</li><li>Поддерживающая и генеральная уборка</li><li>Кондиционеры и вентиляция</li><li>Электрика и освещение</li><li>Мебель, двери, мелкий ремонт</li><li>Заявки сотрудников в одном окне</li></ul></article>
+        </div>
+        <div class="obj-row">
+          <article class="obj2" data-obj><div class="viz" data-scene="warehouse" data-fit="h" data-cy="0.34" data-zoom="1.4" data-cym="0.36" data-zoomm="1.15"></div><button class="obj2-head" type="button" aria-expanded="false" aria-controls="o-warehouse"><b>Склады и ПВЗ</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-warehouse"><li>Ворота, рольставни, шлагбаумы</li><li>Освещение складов</li><li>Уборка и вывоз мусора</li><li>Очистка кровли от снега и наледи</li><li>Мелкий ремонт и покраска</li><li>Плановая профилактика</li></ul></article>
+          <article class="obj2" data-obj><div class="viz" data-scene="clinic" data-fit="h" data-cy="0.34" data-zoom="1.3" data-cym="0.36" data-zoomm="1.1"></div><button class="obj2-head" type="button" aria-expanded="false" aria-controls="o-clinic"><b>Медицинские центры</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-clinic"><li>Сантехника и электрика</li><li>Вентиляция и кондиционеры</li><li>Регулярный клининг</li><li>Мелкий ремонт кабинетов</li><li>Двери, замки, мебель</li><li>Плановая профилактика</li></ul></article>
+          <article class="obj2" data-obj><div class="viz" data-scene="fitness" data-fit="h" data-cy="0.34" data-zoom="1.25" data-cym="0.36" data-zoomm="1.05"></div><button class="obj2-head" type="button" aria-expanded="false" aria-controls="o-fitness"><b>Фитнес-клубы и студии</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-fitness"><li>Душевые и сантехника</li><li>Вентиляция и кондиционеры</li><li>Уборка залов и раздевалок</li><li>Освещение и электрика</li><li>Шкафчики, двери, мелкий ремонт</li><li>Плановая профилактика</li></ul></article>
+          <article class="obj2" data-obj><div class="viz" data-scene="factory" data-fit="h" data-cy="0.34" data-zoom="1.2" data-cym="0.36" data-zoomm="1"></div><button class="obj2-head" type="button" aria-expanded="false" aria-controls="o-factory"><b>Производство и автосервисы</b><i aria-hidden="true"></i></button><ul class="obj2-list" id="o-factory"><li>Ворота и электрика</li><li>Вытяжка и вентиляция</li><li>Уборка цехов и территории</li><li>Вывоз мусора</li><li>Промышленный альпинизм: кровля и фасады</li><li>Плановая профилактика</li></ul></article>
+        </div>
       </div>
     </div>
   </section>
@@ -220,29 +228,29 @@
             <span class="eyebrow">Стандарт обслуживания</span>
             <h2 class="h2" id="tstd-h">Стандарт выбираете один раз</h2>
           </div>
-          <p>Эконом или Оптимальный. Дальше обычные работы мы организуем сами в пределах бюджета. Выберите ситуацию и посмотрите, как мы её закроем.</p>
+          <p>Оптимальный или Премиальный. Дальше обычные работы мы организуем сами в пределах бюджета. Выберите ситуацию и посмотрите, как мы её закроем.</p>
         </div>
         <div class="std-grid">
           <div class="picker" data-picker>
             <fieldset>
-              <legend>Что случилось</legend>
+              <legend>Ваш стандарт</legend>
+              <div class="seg2">
+                <label class="opt"><input type="radio" name="tstd" value="eco" id="ts-eco" data-std checked><span>Оптимальный</span></label>
+                <label class="opt"><input type="radio" name="tstd" value="opt" id="ts-opt" data-std><span>Премиальный</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Что случилось <span class="legend-note">(примеры)</span></legend>
               <label class="opt"><input type="radio" name="tcase" value="power" id="tc-power" data-case checked><span>Выбило автомат, в зале нет света <small>Кафе</small></span></label>
               <label class="opt"><input type="radio" name="tcase" value="grease" id="tc-grease" data-case><span>Переполнен жироуловитель <small>Кафе</small></span></label>
               <label class="opt"><input type="radio" name="tcase" value="door" id="tc-door" data-case><span>Не закрывается входная дверь <small>Магазин</small></span></label>
               <label class="opt"><input type="radio" name="tcase" value="clean" id="tc-clean" data-case><span>Нужна уборка после ремонта <small>Офис</small></span></label>
             </fieldset>
-            <fieldset>
-              <legend>Ваш стандарт</legend>
-              <div class="seg2">
-                <label class="opt"><input type="radio" name="tstd" value="eco" id="ts-eco" data-std checked><span>Эконом</span></label>
-                <label class="opt"><input type="radio" name="tstd" value="opt" id="ts-opt" data-std><span>Оптимальный</span></label>
-              </div>
-            </fieldset>
           </div>
           <article class="card ticket" data-ticket aria-live="polite">
             <div class="t-top"><h3 data-t-title>Выбило автомат, в зале кафе нет света</h3><span class="meta" data-t-no>Заявка</span></div>
             <dl class="t-rows">
-              <div><dt>Стандарт</dt><dd data-t-std>Эконом: разумное восстановление работоспособности с минимально необходимыми затратами.</dd></div>
+              <div><dt>Стандарт</dt><dd data-t-std>Оптимальный: разумное восстановление работоспособности с минимально необходимыми затратами.</dd></div>
               <div><dt>Что сделаем</dt><dd data-t-what>Находим причину, восстанавливаем питание, меняем неисправный автомат.</dd></div>
               <div><dt>Кто выполнит</dt><dd data-t-who>Электрик с допуском. Приезд согласуем с вашей сменой.</dd></div>
               <div><dt>Согласование</dt><dd data-t-ok>В пределах лимита, без отдельного согласования.</dd></div>
@@ -267,18 +275,18 @@
       </div>
       <div class="terms2">
         <article class="card">
-          <span class="k">Собственнику помещения</span>
+          <span class="k">Для собственников помещений</span>
           <div class="fig num">5–10%<small>от аренды</small></div>
           <dl class="spec">
             <div><dt>Вознаграждение</dt><dd><b>От фактической арендной платы</b><span>С минимальным платежом за объект</span></dd></div>
             <div><dt>Поиск арендатора</dt><dd><b>Оплачивается отдельно</b><span>Разовый платёж за найденного арендатора</span></dd></div>
             <div><dt>Материалы и подрядчики</dt><dd><b>По факту</b><span>С чеками и актами, без скрытой наценки</span></dd></div>
             <div><dt>Лимит расходов</dt><dd><b>Согласуем заранее</b><span>Крупные траты только после вашего согласия</span></dd></div>
-            <div><dt>Стандарт</dt><dd><b>Эконом или Оптимальный</b><span>Выбирается один раз до начала работы</span></dd></div>
+            <div><dt>Стандарт</dt><dd><b>Оптимальный или Премиальный</b><span>Выбирается один раз до начала работы</span></dd></div>
           </dl>
         </article>
         <article class="card">
-          <span class="k">Арендатору помещения</span>
+          <span class="k">Для арендаторов помещений</span>
           <div class="fig-text">Абонемент<br><span class="muted">+ работы по факту</span></div>
           <dl class="spec">
             <div><dt>Абонентская плата</dt><dd><b>За объект или сеть точек</b><span>Считаем после знакомства с объектом и объёмом задач</span></dd></div>
@@ -297,12 +305,12 @@
     <div class="wrap faq-grid">
       <div>
         <span class="eyebrow">Вопросы</span>
-        <h2 class="h2" id="faq-h">Вопросы и границы</h2>
+        <h2 class="h2" id="faq-h">Частые вопросы</h2>
       </div>
       <div class="faq-list">
         <details open><summary>Вы сами отвечаете за инженерные системы?<i aria-hidden="true"></i></summary><p>Нет, и не обещаем этого. Специализированные системы обслуживают профильные подрядчики с допусками. Мы их подбираем, организуем работу и контролируем результат. Зоны ответственности закрепляем в договоре.</p></details>
         <details><summary>Нужно ли согласовывать каждую работу?<i aria-hidden="true"></i></summary><p>Нет. Мы договариваемся о лимите самостоятельных расходов на мелкие работы и действуем в его пределах. Крупные, нестандартные или выходящие за лимит расходы согласуем заранее.</p></details>
-        <details><summary>Чем Эконом отличается от Оптимального?<i aria-hidden="true"></i></summary><p>Эконом: разумное восстановление работоспособности с минимально необходимыми затратами. Оптимальный: приоритет надёжности, ресурса, внешнего вида и снижения повторных расходов.</p></details>
+        <details><summary>Чем Оптимальный отличается от Премиального?<i aria-hidden="true"></i></summary><p>Оптимальный: разумное восстановление работоспособности с минимально необходимыми затратами. Премиальный: приоритет надёжности, ресурса, внешнего вида и снижения повторных расходов.</p></details>
         <details><summary>Можно передать сеть точек?<i aria-hidden="true"></i></summary><p>Да. Сеть ведём по одной системе: один контакт, общая история работ и отчётность по каждой точке. Начать можно с пилота на 3–5 объектах.</p></details>
         <details><summary>Как я узнаю, что работа сделана?<i aria-hidden="true"></i></summary><p>По каждой заявке вы получаете фотоотчёт, акт и запись в истории объекта: что делали, когда, кто и за сколько.</p></details>
         <details><summary>Кто платит за поиск арендатора?<i aria-hidden="true"></i></summary><p>Собственник, отдельно от ежемесячного вознаграждения за управление.</p></details>

@@ -52,6 +52,38 @@
       B(6, 0, 1.6, 1.4, 1.6, { front: 'store' }), B(3, 5.2, 1.6, 1.4, 1.4, { front: 'store' }), B(-3, 5.2, 1.6, 1.4, 1.8, { front: 'store' }),
       B(-6, 0, 1.6, 1.4, 1.5, { front: 'store' }), B(-3, -5.2, 1.6, 1.4, 1.7, { front: 'store' }), B(3, -5.2, 1.6, 1.4, 1.4, { front: 'store' }),
     ] },
+    salon: { acc: 'com', items: [
+      B(0, 0, 4.4, 3, 3.2, { front: 'store', sign: true }), B(0, -0.3, 4.4, 2.4, 2.6, { y: 3.2, win: [2, 4] }),
+      Tr(-3.4, 1.6, 2, 0.6),
+    ] },
+    clinic: { acc: 'com', items: [
+      B(0, 0, 5.4, 3.6, 5.2, { win: [4, 4], door: true, cross: true }), B(-3.9, 0.4, 2.2, 2.8, 2.4, { win: [2, 2] }),
+    ] },
+    fitness: { acc: 'com', items: [
+      B(0, 0, 7, 4.2, 3.6, { front: 'store', sign: true }), B(1.6, -0.4, 3, 3, 1.2, { y: 3.6 }),
+    ] },
+    factory: { acc: 'com', items: [
+      B(-0.6, 0, 6.6, 4.4, 4, { roof: 1, gates: 2 }), B(4, 1.4, 0.8, 0.8, 7.5, {}), B(-5.2, 1.4, 2, 1.8, 1.6, {}),
+    ] },
+    flat: { acc: 'res', items: [
+      B(0, 0, 5.2, 3, 8, { win: [9, 5], door: true }), Tr(-3.8, 2, 2.4, 0.8), Tr(3.8, 2.2, 2, 0.7),
+    ] },
+    apartments: { acc: 'res', items: [
+      B(0, 0, 3.4, 3.4, 11, { win: [13, 3] }), B(0, 0, 5, 4.4, 1.4, { front: 'store' }), B(3.4, -1.6, 2.2, 2.2, 7, { win: [8, 2] }),
+    ] },
+    townhouse: { acc: 'res', items: [
+      B(-3, 0, 2.9, 3.4, 3.2, { roof: 1.4, win: [2, 1], door: true }), B(0, 0, 2.9, 3.4, 3.2, { roof: 1.4, win: [2, 1], door: true }),
+      B(3, 0, 2.9, 3.4, 3.2, { roof: 1.4, win: [2, 1], door: true }), Tr(-5.6, 2.4, 2.2, 0.7), Tr(5.6, 2.2, 2.4, 0.8),
+    ] },
+    dacha: { acc: 'res', items: [
+      B(0, 0, 3.6, 3, 2.2, { roof: 1.6, win: [1, 2], door: true }), B(3.3, 1.4, 1.4, 1.4, 1.4, { roof: 0.6 }),
+      Tr(-3.2, 1.6, 2.6, 0.9), Tr(-2.4, -2.6, 2.2, 0.8), Tr(2.6, -2.4, 2.8, 0.9),
+    ] },
+    estate: { acc: 'res', items: [
+      B(0, 0, 7, 4, 3.6, { roof: 1.8, win: [2, 5], door: true }),
+      B(-5.4, 0.8, 2.6, 3, 2.6, { roof: 1.2, win: [1, 2] }), B(5.4, 0.8, 2.6, 3, 2.6, { roof: 1.2, win: [1, 2] }),
+      Tr(-2.6, 4, 2.6, 0.8), Tr(2.6, 4, 2.6, 0.8),
+    ] },
     portfolio: { acc: 'com', portfolio: true, items: [
       B(-7.2, 0.6, 2.4, 2.2, 3.8, { win: [4, 2] }), B(-3.6, -0.6, 2.6, 2.4, 2.2, { roof: 1.3, win: [1, 2], door: true }),
       B(0, 0.4, 2.6, 2.6, 6, { win: [7, 2] }), B(3.6, -0.4, 2.8, 2.2, 1.8, { front: 'store' }),
@@ -80,7 +112,7 @@
     const extent = Math.ceil(R + 3);
     const stars = Array.from({ length: 70 }, () => ({ x: rnd(), y: rnd(), r: rnd() * 1.2 + 0.2, p: rnd() * 6.28 }));
     const lit = new Map();
-    let W = 0, H = 0, DPR = 1, t0 = null, running = false, raf = 0, seen = false, hover = 0, px = 0, py = 0, tx = 0, ty = 0;
+    let lastT = 0, W = 0, H = 0, DPR = 1, t0 = null, running = false, raf = 0, seen = false, hover = 0, px = 0, py = 0, tx = 0, ty = 0;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     // only the opening scenes (tiles, page heroes) build from the ground; the rest arrive already built
     const r0 = el.getBoundingClientRect();
@@ -93,18 +125,23 @@
       W = Math.max(1, r.width); H = Math.max(1, r.height);
       cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      if (!running) draw(reduce || seen || !build ? 99 : 0);
+      draw(running ? lastT : (reduce || seen || !build ? 99 : 0));
     };
 
     const narrow = () => window.innerWidth < 961;
     const cam = (t) => {
       const cxF = parseFloat((narrow() && el.dataset.cxm) || el.dataset.cx || 0.5);
-      const cyF = parseFloat((narrow() && el.dataset.cym) || el.dataset.cy || 0.5);
+      // on phones an opened object card gives its scene a separate strip on top
+      const strip = narrow() && el.dataset.fit === 'h' && !!el.closest('.is-open');
+      const cyF = strip ? 0.56 : parseFloat((narrow() && el.dataset.cym) || el.dataset.cy || 0.5);
       const zoom = parseFloat((narrow() && el.dataset.zoomm) || el.dataset.zoom || 1) * (1 + hover * 0.05);
       const yaw = 0.62 + (reduce ? 0 : (fine ? 0.2 : 0.42) * Math.sin(t * (fine ? 0.11 : 0.16))) + px * 0.28;
       const pitch = 0.36 + py * 0.06;
       const D = R * 3.4 + maxH;
-      const f = Math.min(W, H * 1.25) * 0.62 * zoom * D / (R * 2 + maxH * 0.6);
+      // cards that change width (commercial objects) keep the scene the same size: it follows the height
+      const fitH = el.dataset.fit === 'h';
+      const base = fitH ? Math.min(W * 1.5, H * 0.82) : Math.min(W, H * 1.25);
+      const f = base * 0.62 * (fitH ? zoom / 1.5 : zoom) * (strip ? 1.35 : 1) * D / (R * 2 + maxH * 0.6);
       return { cx: W * cxF, cy: H * cyF, yaw, pitch, D, f, cyW: maxH * 0.42 };
     };
     const proj = (c, x, y, z) => {
@@ -190,6 +227,11 @@
             const a = fp(-f.len * 0.46, yA), bb = fp(f.len * 0.46, yA), cc = fp(f.len * 0.46, yA - 0.45, 1.1), d = fp(-f.len * 0.46, yA - 0.45, 1.1);
             poly([a, bb, cc, d], rgba(acc, 0.16 * wf));
             line(d, cc, acc, 0.8 * wf, 1);
+          }
+          if (b.cross) {
+            const yc = y0 + b.h * 0.8, s = 0.55;
+            line(fp(-s, yc), fp(s, yc), acc, 0.95 * wf, 2.4);
+            line(fp(0, yc - s), fp(0, yc + s), acc, 0.95 * wf, 2.4);
           }
           if (b.sign) line(fp(-f.len * 0.4, y0 + b.h * 0.86), fp(f.len * 0.4, y0 + b.h * 0.86), acc, 0.9 * wf, 2);
         }
@@ -325,7 +367,8 @@
       hover += (target - hover) * 0.08;
       // the scene eases towards the pointer instead of jumping to it
       px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-      draw((now - t0) / 1000 + OFF);
+      lastT = (now - t0) / 1000 + OFF;
+      draw(lastT);
       if (running) raf = requestAnimationFrame(loop);
     };
     const start = () => { if (running || reduce) return; running = true; raf = requestAnimationFrame(loop); };

@@ -225,10 +225,23 @@
     else show('owner', false, false);
   }
 
+  /* ---------- 6a. Commercial objects: a card opens into its list of most common jobs ---------- */
+  $$('[data-objects]').forEach((box) => {
+    const cards = $$('[data-obj]', box);
+    cards.forEach((card) => card.addEventListener('click', () => {
+      const open = !card.classList.contains('is-open');
+      cards.forEach((x) => {
+        const on = x === card && open;
+        x.classList.toggle('is-open', on);
+        $('.obj2-head', x).setAttribute('aria-expanded', String(on));
+      });
+    }));
+  });
+
   /* ---------- 6b. Reveal on scroll: a short fade with a small rise ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     const SEL = ['.sec-head > *', '.pillar', '.svc > li', '.obj', '.aud > button', '.money-text', '.statement', '.timeline',
-      '.formats > .format', '.terms2 > .card', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
+      '.formats > .format', '.terms2 > .card', '.qc > li', '.res-objects > .obj', '.obj-row', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
       '.split > *', '.next', '.price-foot', '.foot-grid > *'];
     const els = $$(SEL.join(','));
     els.forEach((el) => {
@@ -287,8 +300,8 @@
 
   /* ---------- 9. Scenario picker: what happened × which standard ---------- */
   const STD = {
-    eco: 'Эконом: разумное восстановление работоспособности с минимально необходимыми затратами.',
-    opt: 'Оптимальный: приоритет надёжности, ресурса и снижения вероятности повторных проблем.',
+    eco: 'Оптимальный: разумное восстановление работоспособности с минимально необходимыми затратами.',
+    opt: 'Премиальный: приоритет надёжности, ресурса и снижения вероятности повторных проблем.',
   };
   const CASES = {
     tap: { title: 'Течёт смеситель в квартире', who: 'Сантехник из проверенной базы. Время визита согласуем с жильцами.',
