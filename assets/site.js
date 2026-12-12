@@ -262,7 +262,8 @@
   $$('[data-statement]').forEach((st) => {
     const rows = $$('.st-rows li', st);
     const total = rows.reduce((s, li) => s + Number(li.dataset.v), 0);
-    rows.forEach((li, i) => { li.style.setProperty('--i', i); $('.sum', li).textContent = fmt(Number(li.dataset.v)); });
+    const invoice = st.hasAttribute('data-invoice');
+    rows.forEach((li, i) => { li.style.setProperty('--i', i); $('.sum', li).textContent = invoice ? fmtPlain(Number(li.dataset.v)) : fmt(Number(li.dataset.v)); });
     const totalEl = $('[data-total]', st);
     totalEl.textContent = fmtPlain(total);
     onView(st, () => {
