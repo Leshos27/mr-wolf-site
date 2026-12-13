@@ -231,6 +231,22 @@
     if (sel) sel.value = a.dataset.role;
   }));
 
+  /* ---------- 5c. One-off catalogue: filter by object type ---------- */
+  const filt = $('[data-filter]'), cat = $('[data-catalog]');
+  if (filt && cat) {
+    const fb = $$('button', filt);
+    fb.forEach((btn) => btn.addEventListener('click', () => {
+      const f = btn.dataset.f;
+      fb.forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+      $$('[data-group]', cat).forEach((g) => {
+        let shown = 0;
+        $$('li', g).forEach((li) => { const on = f === 'all' || li.dataset.types.split(' ').includes(f); li.hidden = !on; if (on) shown++; });
+        g.hidden = !shown;
+        if (shown && !reduce) { g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash'); }
+      });
+    }));
+  }
+
   /* ---------- 6a. Commercial objects: a card opens into its list of most common jobs ---------- */
   $$('[data-objects]').forEach((box) => {
     const cards = $$('[data-obj]', box);
@@ -247,7 +263,7 @@
   /* ---------- 6b. Reveal on scroll: a short fade with a small rise ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     const SEL = ['.sec-head > *', '.pillar', '.svc > li', '.obj', '.aud > button', '.money-text', '.statement', '.timeline',
-      '.formats > .format', '.terms2 > .card', '.qc > li', '.audit', '.oneoff > li', '.oneoff-foot', '.res-objects > .obj', '.obj-row', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
+      '.formats > .format', '.terms2 > .card', '.qc > li', '.audit', '.cat-group', '.oneoff-strip', '.oneoff > li', '.oneoff-foot', '.res-objects > .obj', '.obj-row', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
       '.split > *', '.next', '.price-foot', '.foot-grid > *'];
     const els = $$(SEL.join(','));
     els.forEach((el) => {
