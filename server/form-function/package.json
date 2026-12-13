@@ -1,0 +1,10 @@
+{
+  "name": "site-form-function",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Приём заявок с сайта: письмо на почту и уведомление в Telegram",
+  "main": "index.js",
+  "dependencies": {
+    "nodemailer": "6.9.16"
+  }
+}

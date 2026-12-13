@@ -1,6 +1,8 @@
 (() => {
   /* ---------- 0. Brand name lives here: change it once for the whole site ---------- */
-  const BRAND = 'Mr. Wolf';
+  // Contacts, brand and the form address come from assets/config.js (generated from src/site_config.py)
+  const CFG = Object.assign({ BRAND: 'Mr. Wolf', PHONE: '', TELEGRAM: '', WHATSAPP: '', EMAIL: '', HOURS: '', CITY: '', FORM_ENDPOINT: '', OPERATOR_NAME: '' }, window.SITE_CONFIG || {});
+  const BRAND = CFG.BRAND;
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -385,22 +387,66 @@
     picker.addEventListener('change', render);
   });
 
-  /* ---------- 10. Form ---------- */
+  /* ---------- 10. Contacts from the config ---------- */
+  const digits = (v) => v.replace(/[^\d+]/g, '');
+  const LINKS = {
+    phone: (v) => ['tel:' + digits(v), v],
+    telegram: (v) => ['https://t.me/' + v.replace(/^@/, ''), '@' + v.replace(/^@/, '')],
+    whatsapp: (v) => ['https://wa.me/' + digits(v).replace(/^\+/, ''), v],
+    email: (v) => ['mailto:' + v, v],
+  };
+  const VALUES = { phone: CFG.PHONE, telegram: CFG.TELEGRAM, whatsapp: CFG.WHATSAPP, email: CFG.EMAIL, hours: CFG.HOURS };
+  $$('[data-contact]').forEach((el) => {
+    const key = el.dataset.contact, v = (VALUES[key] || '').trim();
+    if (!v) { if (!el.textContent.trim()) el.remove(); return; }
+    if (LINKS[key]) {
+      const [href, text] = LINKS[key](v);
+      el.setAttribute('href', href); el.textContent = text;
+      if (href.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener'; }
+    } else el.textContent = v;
+  });
+  $$('[data-operator]').forEach((el) => { el.textContent = CFG.OPERATOR_NAME || ''; });
+
+  /* ---------- 11. Form: validation, consent, sending ---------- */
   $$('[data-form]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    const status = $('[data-status]', form), btn = $('[data-submit]', form);
+    const btnHtml = btn.innerHTML;
+    const setErr = (name, msg) => {
+      const input = form.elements[name], err = $(`[data-err="${name}"]`, form);
+      input.closest('.field').classList.toggle('invalid', !!msg);
+      input.setAttribute('aria-invalid', String(!!msg));
+      if (err) err.textContent = msg || '';
+      return !msg;
+    };
+    const say = (text, kind) => { status.textContent = text; status.dataset.kind = kind || ''; };
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      let ok = true;
-      const check = (name, msg) => {
-        const input = form.elements[name], err = $(`[data-err="${name}"]`, form);
-        const bad = !input.value.trim();
-        input.closest('.field').classList.toggle('invalid', bad);
-        input.setAttribute('aria-invalid', String(bad));
-        err.textContent = bad ? msg : '';
-        if (bad && ok) { input.focus(); ok = false; }
-      };
-      check('name', 'Напишите, как к вам обращаться.');
-      check('contact', 'Оставьте телефон или ник в Telegram, чтобы мы могли связаться.');
-      $('[data-status]', form).textContent = ok ? 'Заявка заполнена. Это макет сайта: отправку менеджеру подключим при запуске.' : '';
+      const name = form.elements.name.value.trim(), contact = form.elements.contact.value.trim();
+      const okName = setErr('name', name ? '' : 'Напишите, как к вам обращаться.');
+      const okContact = setErr('contact', contact.replace(/\D/g, '').length >= 10 || /@?[a-zA-Z][\w]{3,}/.test(contact) ? '' : 'Оставьте номер телефона или ник в Telegram, чтобы мы могли связаться.');
+      const okConsent = setErr('consent', form.elements.consent.checked ? '' : 'Без согласия на обработку данных мы не сможем принять заявку.');
+      if (!okName || !okContact || !okConsent) {
+        const first = form.querySelector('[aria-invalid="true"]'); if (first) first.focus();
+        say(''); return;
+      }
+      if (form.elements.company.value) { say('Заявка отправлена. Перезвоним в рабочее время.', 'ok'); form.reset(); return; } // bot trap
+      if (!CFG.FORM_ENDPOINT) { say('Заявка заполнена верно. Отправка заработает после запуска сайта на домене.', 'info'); return; }
+      btn.disabled = true; btn.textContent = 'Отправляем…'; say('');
+      try {
+        const res = await fetch(CFG.FORM_ENDPOINT, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, contact, role: form.elements.role.value, msg: form.elements.msg.value.trim(),
+            consent: true, page: document.title, url: location.href, company: form.elements.company.value }),
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        say('Спасибо! Заявка отправлена. Перезвоним в рабочее время.', 'ok');
+      } catch (err) {
+        const alt = CFG.PHONE ? ` Позвоните нам: ${CFG.PHONE}.` : (CFG.TELEGRAM ? ` Напишите в Telegram: @${CFG.TELEGRAM.replace(/^@/, '')}.` : '');
+        say('Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.' + alt, 'err');
+      } finally {
+        btn.disabled = false; btn.innerHTML = btnHtml;
+      }
     });
   });
 })();

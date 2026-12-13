@@ -1,0 +1,120 @@
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="p-hero" aria-labelledby="hero-h">
+    <div class="viz" data-scene="portfolio" data-cx="0.73" data-cy="0.4" data-cxm="0.5" data-cym="0.6" data-zoom="1.25" data-zoomm="1.2"></div>
+    <div class="wrap p-hero-grid">
+      <div class="p-hero-text">
+        <a class="crumb rise" href="index.html"><span aria-hidden="true">←</span> Главная</a>
+        <span class="eyebrow rise" style="--i:1">Без абонемента</span>
+        <h1 class="rise" id="hero-h" style="--i:2">Разовые услуги</h1>
+        <p class="lead rise" style="--i:3">Одна задача без абонентского обслуживания. Исполнитель из проверенной базы, проверка службой контроля качества и отчёт с фото. Для квартир, домов, дач и коммерческих помещений.</p>
+        <div class="p-hero-actions rise" style="--i:4">
+          <a class="btn" href="#contact" data-role="Разовая услуга">Описать задачу <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#catalog">Смотреть услуги</a>
+        </div>
+      </div>
+      <dl class="p-hero-side rise" style="--i:5">
+        <div><dt>Абонемент</dt><dd>Не нужен</dd></div>
+        <div><dt>Стоимость</dt><dd>По запросу</dd></div>
+        <div><dt>Контроль</dt><dd>Служба качества</dd></div>
+        <div><dt>Отчёт</dt><dd>Фото и акт</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ CATALOGUE ============ -->
+  <section class="section" id="catalog" aria-labelledby="cat-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Каталог</span>
+          <h2 class="h2" id="cat-h">Что можно заказать</h2>
+        </div>
+        <p>Выберите тип объекта, чтобы оставить только подходящие услуги. Здесь самые частые задачи, есть и другие: если нужной нет в списке, спросите.</p>
+      </div>
+      <div class="filt" role="group" aria-label="Тип объекта" data-filter>
+        <button type="button" data-f="all" aria-pressed="true">Все</button>
+        <button type="button" data-f="q" aria-pressed="false">Квартира</button>
+        <button type="button" data-f="h" aria-pressed="false">Дом или дача</button>
+        <button type="button" data-f="c" aria-pressed="false">Коммерческое помещение</button>
+      </div>
+      <div class="catalog" data-catalog>
+        <article class="card cat-group" data-group><h3>Уборка</h3><ul><li data-types="q h c"><span>Генеральная уборка</span><em>по запросу</em></li><li data-types="q h c"><span>Уборка после ремонта</span><em>по запросу</em></li><li data-types="q h c"><span>Поддерживающая уборка</span><em>по запросу</em></li><li data-types="q h c"><span>Мойка окон</span><em>по запросу</em></li><li data-types="q h c"><span>Химчистка мебели и ковров</span><em>по запросу</em></li><li data-types="q h c"><span>Уборка после выезда жильцов или арендатора</span><em>по запросу</em></li><li data-types="q h c"><span>Дезинсекция и дератизация</span><em>по запросу</em></li></ul></article>
+        <article class="card cat-group" data-group><h3>Ремонт и мастер на час</h3><ul><li data-types="q h c"><span>Мастер на час</span><em>по запросу</em></li><li data-types="q h c"><span>Мелкий ремонт и покраска</span><em>по запросу</em></li><li data-types="q h c"><span>Двери, замки, доводчики</span><em>по запросу</em></li><li data-types="q h"><span>Сборка мебели и установка техники</span><em>по запросу</em></li><li data-types="c"><span>Ремонт торгового зала или офиса</span><em>по запросу</em></li></ul></article>
+        <article class="card cat-group" data-group><h3>Сантехника и электрика</h3><ul><li data-types="q h c"><span>Протечки и засоры</span><em>по запросу</em></li><li data-types="q h c"><span>Замена смесителей и сантехники</span><em>по запросу</em></li><li data-types="q h c"><span>Розетки, освещение, электрика</span><em>по запросу</em></li><li data-types="q h c"><span>Обслуживание кондиционеров</span><em>по запросу</em></li></ul></article>
+        <article class="card cat-group" data-group><h3>Высотные работы</h3><ul><li data-types="h c"><span>Мойка окон и фасадов промышленными альпинистами</span><em>по запросу</em></li><li data-types="h c"><span>Очистка кровли от снега и наледи</span><em>по запросу</em></li><li data-types="h c"><span>Ремонт водостоков и фасада</span><em>по запросу</em></li></ul></article>
+        <article class="card cat-group" data-group><h3>Кухни и общепит</h3><ul><li data-types="c"><span>Жироудаление: жироуловители, зонты, вентканалы</span><em>по запросу</em></li><li data-types="c"><span>Чистка вытяжки и вентиляции кухни</span><em>по запросу</em></li></ul></article>
+        <article class="card cat-group" data-group><h3>Вывоз и сезонные работы</h3><ul><li data-types="q h c"><span>Вывоз мусора и старой мебели</span><em>по запросу</em></li><li data-types="h"><span>Консервация дома или дачи на зиму</span><em>по запросу</em></li><li data-types="h"><span>Расконсервация весной</span><em>по запросу</em></li><li data-types="h c"><span>Уборка снега и территории</span><em>по запросу</em></li></ul></article>
+        <article class="card cat-group" data-group><h3>Подготовка объекта</h3><ul><li data-types="q h c"><span>Подготовка к сдаче или продаже</span><em>по запросу</em></li><li data-types="q h c"><span>Приёмка объекта у жильцов или арендатора</span><em>по запросу</em></li><li data-types="q h c"><span>Фото и описание для объявления</span><em>по запросу</em></li></ul></article>
+      </div>
+      <div class="audit" id="audit">
+        <div class="audit-text">
+          <span class="audit-k">Отдельная услуга</span>
+          <h3>Ревизия работ сторонних подрядчиков</h3>
+          <p>Проверим качество работ, которые выполнили не наши подрядчики: ремонт, отделку, монтаж, клининг, обслуживание. Специалист службы контроля качества осмотрит объект, сверит результат с договором или сметой и передаст вам отчёт с фото и списком замечаний. Стоимость по запросу.</p>
+        </div>
+        <a class="btn" href="#contact" data-role="Ревизия работ подрядчика">Заказать ревизию <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section class="section" style="padding-top: 0" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Как заказать</span>
+          <h2 class="h2" id="how-h">Четыре шага до результата</h2>
+        </div>
+        <p>Цену и срок называем до начала работ, после того как поймём задачу. Ничего не делаем без вашего согласия.</p>
+      </div>
+      <ol class="timeline" data-timeline style="--n:4">
+        <span class="bar" aria-hidden="true"></span>
+        <li><span class="t-k">01</span><h3>Задача</h3><p>Опишите, что нужно сделать, по телефону, в мессенджере или через форму.</p></li>
+        <li><span class="t-k">02</span><h3>Цена и срок</h3><p>Уточняем детали и согласовываем стоимость и время.</p></li>
+        <li><span class="t-k">03</span><h3>Работа и проверка</h3><p>Исполнитель выполняет задачу, служба контроля качества проверяет результат.</p></li>
+        <li><span class="t-k">04</span><h3>Отчёт и оплата</h3><p>Присылаем фото и акт, вы оплачиваете фактически выполненную работу.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ QUALITY ============ -->
+  <section class="section" style="padding-top: 0" id="quality" aria-labelledby="qc-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Контроль качества</span>
+          <h2 class="h2" id="qc-h">Независимая служба контроля качества</h2>
+        </div>
+        <p>Служба контроля качества не зависит от исполнителей. Она проверяет каждую выполненную задачу: всё ли сделано по заявке и по выбранному стандарту. Отчёт уходит вам только после её проверки, а если есть недочёты, работа возвращается подрядчику на доработку.</p>
+      </div>
+      <ol class="qc">
+        <li class="card"><span class="qc-k">01</span><h3>Подрядчик выполнил задачу</h3><p>Закрывает заявку и прикладывает фото до и после.</p></li>
+        <li class="card"><span class="qc-k">02</span><h3>Служба контроля качества проверяет</h3><p>Сверяет результат с заявкой, фотографиями и выбранным стандартом.</p></li>
+        <li class="card"><span class="qc-k">03</span><h3>Вы получаете проверенный отчёт</h3><p>Фото, акт и отметка о проверке в истории объекта.</p></li>
+      </ol>
+      <div class="audit">
+        <div class="audit-text">
+          <span class="audit-k">Отдельная услуга</span>
+          <h3>Ревизия работ сторонних подрядчиков</h3>
+          <p>Проверим качество работ, которые выполнили не наши подрядчики: ремонт, отделку, монтаж, клининг, обслуживание. Специалист службы контроля качества осмотрит объект, сверит результат с договором или сметой и передаст вам отчёт с фото и списком замечаний.</p>
+        </div>
+        <a class="btn" href="#contact" data-role="Ревизия работ подрядчика">Заказать ревизию <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEXT ============ -->
+  <section class="section--tight" style="padding-top: 0" aria-label="Постоянное обслуживание">
+    <div class="wrap">
+      <a class="next" href="index.html">
+        <div class="viz" data-scene="commercial" data-cx="0.74" data-cy="0.55" data-cxm="0.6" data-zoom="0.85"></div>
+        <div>
+          <span class="eyebrow">Постоянное обслуживание</span>
+          <h2>Нужно регулярное управление объектом?</h2>
+          <span class="go">Коммерческая и жилая недвижимость <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+    </div>
+  </section>

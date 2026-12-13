@@ -332,3 +332,43 @@
   .filt { border-radius: 22px; }
   .oneoff-btns .btn { width: 100%; }
 }
+
+/* ---------- form: consent, bot trap, status ---------- */
+.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.field--check { gap: 6px; }
+.check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 0.875rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.check input { appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 6px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); display: grid; place-items: center; cursor: pointer; transition: background 200ms, border-color 200ms; }
+.check input::after { content: ""; width: 11px; height: 6px; border-left: 2px solid #0A0B0D; border-bottom: 2px solid #0A0B0D; transform: translateY(-2px) rotate(-45deg) scale(0); transition: transform 200ms var(--ease); }
+.check input:checked { background: var(--metal-btn); border-color: #fff; }
+.check input:checked::after { transform: translateY(-2px) rotate(-45deg) scale(1); }
+.check input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.check a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.field--check.invalid .check input { border-color: var(--danger); }
+.btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.form-status[data-kind="err"] { color: var(--danger); }
+.form-status[data-kind="info"] { color: var(--muted); }
+.contact-lines a[href] { color: var(--text); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .contact-lines a[href]:hover { background-size: 100% 1px; } }
+.contact-lines a:not([href]) { color: var(--faint); }
+
+/* ---------- footer: contacts and legal links ---------- */
+.foot-contacts { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-contacts a { color: var(--text); text-decoration: none; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.legal-links a { color: var(--faint); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .legal-links a:hover, .foot-contacts a:hover { color: var(--text); } }
+
+/* ---------- legal pages ---------- */
+.legal-page { padding-top: calc(72px + clamp(40px, 6vw, 80px)); }
+.legal-wrap { max-width: 860px; display: flex; flex-direction: column; gap: 16px; }
+.legal-wrap .h2 { font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3rem); margin-top: 8px; }
+.legal-wrap h2:not(.h2) { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.005em; margin-top: 18px; }
+.legal-wrap p, .legal-wrap li { color: #C9CDD2; line-height: 1.7; }
+.legal-wrap ul { display: flex; flex-direction: column; gap: 6px; padding-left: 0; }
+.legal-wrap ul li { padding-left: 18px; position: relative; }
+.legal-wrap ul li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); }
+.legal-wrap a { color: var(--text); }
+.legal-date { color: var(--muted) !important; }
+.legal-draft { padding: 14px 18px; border-radius: 14px; border: 1px dashed var(--danger); color: var(--danger) !important; background: color-mix(in srgb, var(--danger) 8%, transparent); }
+mark.todo { background: color-mix(in srgb, var(--danger) 18%, transparent); color: #FFD7CF; padding: 0 4px; border-radius: 4px; }
+.field .check input { width: 22px; height: 22px; min-height: 0; padding: 0; margin-top: 1px; }
