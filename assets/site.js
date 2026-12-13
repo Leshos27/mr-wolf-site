@@ -225,6 +225,12 @@
     else show('owner', false, false);
   }
 
+  /* ---------- 5b. Buttons that lead to the form preselect what the visitor needs ---------- */
+  $$('[data-role]').forEach((a) => a.addEventListener('click', () => {
+    const sel = $('#f-role');
+    if (sel) sel.value = a.dataset.role;
+  }));
+
   /* ---------- 6a. Commercial objects: a card opens into its list of most common jobs ---------- */
   $$('[data-objects]').forEach((box) => {
     const cards = $$('[data-obj]', box);
@@ -241,7 +247,7 @@
   /* ---------- 6b. Reveal on scroll: a short fade with a small rise ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     const SEL = ['.sec-head > *', '.pillar', '.svc > li', '.obj', '.aud > button', '.money-text', '.statement', '.timeline',
-      '.formats > .format', '.terms2 > .card', '.qc > li', '.res-objects > .obj', '.obj-row', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
+      '.formats > .format', '.terms2 > .card', '.qc > li', '.audit', '.oneoff > li', '.oneoff-foot', '.res-objects > .obj', '.obj-row', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
       '.split > *', '.next', '.price-foot', '.foot-grid > *'];
     const els = $$(SEL.join(','));
     els.forEach((el) => {
