@@ -44,6 +44,9 @@ for name, active, title, desc, body, role in PAGES:
     local = role is not None
     html = (P.HEAD.format(title=title, desc=desc, body=body) + P.header(active, local) + timeline_fix(main)
             + (P.contact(role) if local else '') + '</main>\n' + P.footer(local))
+    if SITE.get('DOMAIN'):
+        url = f"https://{SITE['DOMAIN']}/" + ('' if name == 'index' else f'{name}.html')
+        html = html.replace('<link rel="icon"', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<link rel="icon"', 1)
     open(os.path.join(OUT, f'{name}.html'), 'w').write(html)
     if name == 'index':
         head = html.split('<head>', 1)[1].split('</head>', 1)[0]

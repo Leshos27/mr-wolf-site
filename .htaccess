@@ -18,9 +18,12 @@
   ExpiresByType image/svg+xml "access plus 1 week"
 </IfModule>
 
-# Перенаправление на https и на адрес без www.
-# Включается после того, как на хостинге выпущен SSL-сертификат (уберите # в трёх строках ниже).
-# RewriteEngine On
-# RewriteCond %{HTTPS} off [OR]
-# RewriteCond %{HTTP_HOST} ^www\. [NC]
-# RewriteRule ^ https://mrwolfservice.ru%{REQUEST_URI} [L,R=301]
+# Перенаправление на https и на адрес без www (SSL-сертификат выпущен)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://mrwolfservice.ru%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://mrwolfservice.ru%{REQUEST_URI} [L,R=301]
+</IfModule>
