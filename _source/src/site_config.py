@@ -1,7 +1,7 @@
 # Everything the customer has to provide lives here. Empty values show a visible placeholder.
 SITE = {
     'BRAND': 'Mr. Wolf',
-    'DOMAIN': '',            # домен без https://, например mrwolf.ru
+    'DOMAIN': 'mrwolfservice.ru',  # домен без https://
 
     # контакты (показываются в блоке «Контакты» и в подвале)
     'PHONE': '',             # например '+7 999 123-45-67'
@@ -12,7 +12,7 @@ SITE = {
     'CITY': '',              # город или регион работы, например 'Москва и Московская область'
 
     # куда форма отправляет заявки (адрес функции из server/README.md)
-    'FORM_ENDPOINT': '',
+    'FORM_ENDPOINT': 'form.php',   # обработчик на хостинге (form.php в корне сайта)
 
     # оператор персональных данных (для политики и согласия)
     'OPERATOR_NAME': '',     # например 'ИП Иванов Иван Иванович' или 'ООО «Мистер Вульф»'

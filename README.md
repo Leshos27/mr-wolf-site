@@ -4,7 +4,8 @@
 политика и согласие на обработку персональных данных. Открывается в любом браузере, без сборщиков и зависимостей.
 
 - **Запуск и что нужно от заказчика:** [LAUNCH.md](LAUNCH.md)
-- **Приём заявок с формы (функция в Яндекс Облаке):** [server/README.md](server/README.md)
+- **Приём заявок:** `form.php` на хостинге, настройки в `form-config.php` (образец: `form-config.example.php`)
+- **Выкладка на хостинг:** `deploy.sh` (см. LAUNCH.md)
 
 ## Как поменять контакты, реквизиты или адрес приёма заявок
 
@@ -22,4 +23,4 @@ python3 _source/src/build.py . /tmp/site-artifact
 - `*.html`: готовые страницы (собраны из `_source/src/*.body.html` и общих блоков `_source/src/partials.py`)
 - `assets/site.css`, `assets/colors.css`: стили; `assets/fonts/`: шрифт Manrope
 - `assets/site.js`: интерактив и форма; `assets/viz.js`: голографическая графика зданий
-- `server/form-function/`: функция приёма заявок
+- `server/form-function/`: запасной вариант приёма заявок через Яндекс Облако

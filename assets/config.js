@@ -7,6 +7,6 @@ window.SITE_CONFIG = {
   "EMAIL": "",
   "HOURS": "",
   "CITY": "",
-  "FORM_ENDPOINT": "",
+  "FORM_ENDPOINT": "form.php",
   "OPERATOR_NAME": ""
 };

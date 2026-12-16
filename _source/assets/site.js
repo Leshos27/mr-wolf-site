@@ -430,10 +430,12 @@
         say(''); return;
       }
       if (form.elements.company.value) { say('Заявка отправлена. Перезвоним в рабочее время.', 'ok'); form.reset(); return; } // bot trap
-      if (!CFG.FORM_ENDPOINT) { say('Заявка заполнена верно. Отправка заработает после запуска сайта на домене.', 'info'); return; }
+      // on the github.io preview there is no PHP, so the form only checks itself there
+      const endpoint = /github\.io$/.test(location.hostname) ? '' : CFG.FORM_ENDPOINT;
+      if (!endpoint) { say('Заявка заполнена верно. Отправка заработает на основном домене сайта.', 'info'); return; }
       btn.disabled = true; btn.textContent = 'Отправляем…'; say('');
       try {
-        const res = await fetch(CFG.FORM_ENDPOINT, {
+        const res = await fetch(endpoint, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, contact, role: form.elements.role.value, msg: form.elements.msg.value.trim(),
             consent: true, page: document.title, url: location.href, company: form.elements.company.value }),
