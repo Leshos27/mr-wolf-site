@@ -31,9 +31,18 @@ def timeline_fix(html):
         return block
     return re.sub(r'<ol class="timeline".*?</ol>', fix, html, flags=re.S)
 
+ANALYTICS_OFF = '<p>2.3. Сайт не использует системы веб-аналитики и не устанавливает файлы cookie для отслеживания посетителей.</p>'
+ANALYTICS_ON = ('<p>2.3. Сайт использует сервис веб-аналитики Яндекс Метрика (ООО «Яндекс») и файлы cookie, чтобы считать посещения и улучшать сайт. '
+                'Метрика получает технические данные: сведения о браузере и устройстве, IP-адрес, просмотренные страницы и действия на сайте. '
+                'Метрика включается только после того, как вы нажмёте «Принять» в уведомлении о cookie. Отказаться можно в том же уведомлении '
+                'или удалив cookie в настройках браузера.</p>')
+FOOT_OPERATOR = ', '.join(x for x in (SITE.get('OPERATOR_SHORT', ''), ('ИНН ' + SITE['OPERATOR_INN']) if SITE.get('OPERATOR_INN') else '') if x)
+VERIFY = f'<meta name="yandex-verification" content="{H.escape(SITE["YANDEX_VERIFICATION"])}">\n' if SITE.get('YANDEX_VERIFICATION') else ''
+
 os.makedirs(OUT, exist_ok=True); os.makedirs(ART, exist_ok=True)
 for name, active, title, desc, body, role in PAGES:
     main = open(os.path.join(SRC, f'{name}.body.html')).read()
+    main = main.replace('{{ANALYTICS_TEXT}}', ANALYTICS_ON if SITE.get('METRIKA_ID') else ANALYTICS_OFF)
     missing = []
     def fill(m):
         k = m.group(1); v = SITE.get(k, '')
@@ -44,6 +53,9 @@ for name, active, title, desc, body, role in PAGES:
     local = role is not None
     html = (P.HEAD.format(title=title, desc=desc, body=body) + P.header(active, local) + timeline_fix(main)
             + (P.contact(role) if local else '') + '</main>\n' + P.footer(local))
+    html = html.replace('<span data-operator></span>', f'<span>{H.escape(FOOT_OPERATOR)}</span>')
+    if VERIFY and name == 'index':
+        html = html.replace('<link rel="icon"', VERIFY + '<link rel="icon"', 1)
     if SITE.get('DOMAIN'):
         url = f"https://{SITE['DOMAIN']}/" + ('' if name == 'index' else f'{name}.html')
         html = html.replace('<link rel="icon"', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<link rel="icon"', 1)
@@ -62,7 +74,15 @@ for d in (OUT, ART):
     if os.path.exists(os.path.join(d, 'assets')):
         shutil.rmtree(os.path.join(d, 'assets'))
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(d, 'assets'), ignore=shutil.ignore_patterns('img'))
-PUBLIC = {k: SITE[k] for k in ('BRAND', 'PHONE', 'TELEGRAM', 'WHATSAPP', 'EMAIL', 'HOURS', 'CITY', 'FORM_ENDPOINT', 'OPERATOR_NAME')}
+PUBLIC = {k: SITE[k] for k in ('BRAND', 'PHONE', 'TELEGRAM', 'WHATSAPP', 'EMAIL', 'HOURS', 'CITY', 'FORM_ENDPOINT', 'METRIKA_ID')}
+if SITE.get('DOMAIN'):
+    base = f"https://{SITE['DOMAIN']}/"
+    pages = [base] + [base + f'{n}.html' for n in ('commercial', 'residential', 'oneoff', 'privacy', 'consent')]
+    with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in pages) + '</urlset>\n')
+    with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
+        f.write(f'User-agent: *\nDisallow: /form.php\nDisallow: /form-config.php\n\nSitemap: {base}sitemap.xml\n')
 for d in (OUT, ART):
     with open(os.path.join(d, 'assets', 'config.js'), 'w') as f:
         f.write('/* Generated from src/site_config.py */\nwindow.SITE_CONFIG = ' + json.dumps(PUBLIC, ensure_ascii=False, indent=2) + ';\n')

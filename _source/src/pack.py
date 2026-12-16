@@ -5,7 +5,7 @@ import glob, os, zipfile
 OUT = 'release/mrwolfservice-site.zip'
 os.makedirs('release', exist_ok=True)
 with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
-    for f in sorted(glob.glob('*.html')) + ['form.php', '.htaccess']:
+    for f in sorted(glob.glob('*.html')) + ['form.php', '.htaccess', 'robots.txt', 'sitemap.xml']:
         z.write(f, f)
     z.write('form-config.example.php', 'form-config.php')
     for root, _, names in os.walk('assets'):

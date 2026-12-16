@@ -55,6 +55,7 @@ CONTACT_LINES = """          <dl class="contact-lines">
             <div><dt>Telegram</dt><dd><a data-contact="telegram">Добавим при запуске</a></dd></div>
             <div><dt>WhatsApp</dt><dd><a data-contact="whatsapp">Добавим при запуске</a></dd></div>
             <div><dt>Почта</dt><dd><a data-contact="email">Добавим при запуске</a></dd></div>
+            <div><dt>Где работаем</dt><dd><span data-contact="city">Москва и Московская область</span></dd></div>
             <div data-contact-row="hours"><dt>Часы работы</dt><dd><span data-contact="hours">Добавим при запуске</span></dd></div>
           </dl>"""
 
@@ -100,7 +101,7 @@ def footer(local=True):
       <div class="foot-brand">
         <span class="brand-name" data-brand>Mr. Wolf</span>
         <p>Управление коммерческой и жилой недвижимостью. Один ответственный вместо десятков подрядчиков.</p>
-        <p class="foot-contacts"><a data-contact="phone"></a><a data-contact="email"></a></p>
+        <p class="foot-contacts"><span data-contact="city"></span><a data-contact="phone"></a><a data-contact="email"></a></p>
       </div>
       <nav class="foot-nav" aria-label="Разделы в подвале">
         <div><h4>Коммерческая</h4><a href="commercial.html#owner">Собственникам</a><a href="commercial.html#tenant">Арендаторам</a><a href="commercial.html#oneoff">Разовые услуги</a><a href="commercial.html#terms">Условия</a></div>

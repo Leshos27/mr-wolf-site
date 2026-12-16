@@ -395,7 +395,7 @@
     whatsapp: (v) => ['https://wa.me/' + digits(v).replace(/^\+/, ''), v],
     email: (v) => ['mailto:' + v, v],
   };
-  const VALUES = { phone: CFG.PHONE, telegram: CFG.TELEGRAM, whatsapp: CFG.WHATSAPP, email: CFG.EMAIL, hours: CFG.HOURS };
+  const VALUES = { phone: CFG.PHONE, telegram: CFG.TELEGRAM, whatsapp: CFG.WHATSAPP, email: CFG.EMAIL, hours: CFG.HOURS, city: CFG.CITY };
   $$('[data-contact]').forEach((el) => {
     const key = el.dataset.contact, v = (VALUES[key] || '').trim();
     if (!v) { if (!el.textContent.trim()) el.remove(); return; }
@@ -405,7 +405,6 @@
       if (href.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener'; }
     } else el.textContent = v;
   });
-  $$('[data-operator]').forEach((el) => { el.textContent = CFG.OPERATOR_NAME || ''; });
 
   /* ---------- 11. Form: validation, consent, sending ---------- */
   $$('[data-form]').forEach((form) => {
@@ -443,6 +442,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset();
         say('Спасибо! Заявка отправлена. Перезвоним в рабочее время.', 'ok');
+        if (window.ym && CFG.METRIKA_ID) window.ym(Number(CFG.METRIKA_ID), 'reachGoal', 'lead');
       } catch (err) {
         const alt = CFG.PHONE ? ` Позвоните нам: ${CFG.PHONE}.` : (CFG.TELEGRAM ? ` Напишите в Telegram: @${CFG.TELEGRAM.replace(/^@/, '')}.` : '');
         say('Не получилось отправить заявку. Проверьте интернет и попробуйте ещё раз.' + alt, 'err');
@@ -451,4 +451,30 @@
       }
     });
   });
+
+  /* ---------- 12. Cookie notice; Yandex Metrica loads only after the visitor accepts ---------- */
+  if (CFG.METRIKA_ID) {
+    const KEY = 'mw-cookie-consent';
+    let choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
+    const loadMetrika = () => {
+      (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date();
+        k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+      window.ym(Number(CFG.METRIKA_ID), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+    };
+    if (choice === 'yes') loadMetrika();
+    else if (choice !== 'no') {
+      const bar = document.createElement('div');
+      bar.className = 'cookie'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Уведомление о cookie');
+      bar.innerHTML = '<p>Мы используем cookie и Яндекс Метрику, чтобы понимать, как работает сайт. Подробнее в <a href="privacy.html">политике обработки персональных данных</a>.</p>'
+        + '<div class="cookie-btns"><button class="btn btn--sm" type="button" data-ck="yes">Принять</button><button class="btn btn--sm btn--ghost" type="button" data-ck="no">Отказаться</button></div>';
+      document.body.appendChild(bar);
+      bar.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ck]'); if (!b) return;
+        try { localStorage.setItem(KEY, b.dataset.ck); } catch (err) { /* storage blocked */ }
+        if (b.dataset.ck === 'yes') loadMetrika();
+        bar.hidden = true;
+      });
+    }
+  }
 })();

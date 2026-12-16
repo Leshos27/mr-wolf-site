@@ -372,3 +372,12 @@
 .legal-draft { padding: 14px 18px; border-radius: 14px; border: 1px dashed var(--danger); color: var(--danger) !important; background: color-mix(in srgb, var(--danger) 8%, transparent); }
 mark.todo { background: color-mix(in srgb, var(--danger) 18%, transparent); color: #FFD7CF; padding: 0 4px; border-radius: 4px; }
 .field .check input { width: 22px; height: 22px; min-height: 0; padding: 0; margin-top: 1px; }
+
+/* ---------- cookie notice ---------- */
+.cookie { position: fixed; z-index: 80; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  max-width: 520px; padding: 18px 20px; border-radius: 18px; display: flex; flex-direction: column; gap: 14px;
+  background: rgba(16, 18, 22, 0.92); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8); font-size: 0.9375rem; color: var(--muted); }
+.cookie a { color: var(--text); }
+.cookie-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 640px) { .cookie { right: max(16px, env(safe-area-inset-right, 0px)); } .cookie-btns .btn { flex: 1; } }

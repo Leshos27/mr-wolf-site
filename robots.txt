@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /form.php
+Disallow: /form-config.php
+
+Sitemap: https://mrwolfservice.ru/sitemap.xml

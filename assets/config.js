@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
   "WHATSAPP": "",
   "EMAIL": "info@mrwolfservice.ru",
   "HOURS": "",
-  "CITY": "",
+  "CITY": "Москва и Московская область",
   "FORM_ENDPOINT": "form.php",
-  "OPERATOR_NAME": ""
+  "METRIKA_ID": ""
 };
