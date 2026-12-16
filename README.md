@@ -5,7 +5,7 @@
 
 - **Запуск и что нужно от заказчика:** [LAUNCH.md](LAUNCH.md)
 - **Приём заявок:** `form.php` на хостинге, настройки в `form-config.php` (образец: `form-config.example.php`)
-- **Выкладка на хостинг:** `deploy.sh` (см. LAUNCH.md)
+- **Выкладка на хостинг:** `deploy.sh` или архив `release/mrwolfservice-site.zip` через файловый менеджер (см. LAUNCH.md)
 
 ## Как поменять контакты, реквизиты или адрес приёма заявок
 
