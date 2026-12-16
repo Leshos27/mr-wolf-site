@@ -4,7 +4,7 @@ window.SITE_CONFIG = {
   "PHONE": "",
   "TELEGRAM": "",
   "WHATSAPP": "",
-  "EMAIL": "",
+  "EMAIL": "info@mrwolfservice.ru",
   "HOURS": "",
   "CITY": "",
   "FORM_ENDPOINT": "form.php",
