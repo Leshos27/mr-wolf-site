@@ -16,14 +16,21 @@
   ExpiresByType text/css "access plus 1 day"
   ExpiresByType application/javascript "access plus 1 day"
   ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 week"
 </IfModule>
 
-# Перенаправление на https и на адрес без www (SSL-сертификат выпущен)
+# Своя страница «не найдено»
+ErrorDocument 404 /404.html
+
+# Один адрес для каждой страницы:
+# http → https, www и технический домен хостинга → mrwolfservice.ru, /index.html → /
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://mrwolfservice.ru%{REQUEST_URI} [L,R=301]
-  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} !^mrwolfservice\.ru$ [NC]
   RewriteRule ^ https://mrwolfservice.ru%{REQUEST_URI} [L,R=301]
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://mrwolfservice.ru/ [L,R=301]
 </IfModule>

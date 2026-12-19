@@ -452,6 +452,36 @@
     });
   });
 
+  /* ---------- 11b. Mobile: "request" buttons lead straight to the form; sticky request bar ---------- */
+  const mobile = window.matchMedia('(max-width: 960px)');
+  const formEl = $('[data-form]'), contactSec = $('#contact');
+  if (formEl) {
+    const toForm = (smooth) => formEl.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href="#contact"]');
+      if (!a || !mobile.matches) return;
+      e.preventDefault();
+      history.replaceState(null, '', '#contact');
+      toForm(true);
+    });
+    if (location.hash === '#contact' && mobile.matches) window.addEventListener('load', () => setTimeout(() => toForm(false), 60));
+  }
+  const mcta = $('[data-mcta]');
+  if (mcta && contactSec) {
+    let past = false, near = false;
+    const upd = () => {
+      const on = mobile.matches && past && !near && (!menu || menu.hidden);
+      mcta.classList.toggle('on', on);
+      document.body.classList.toggle('mcta-on', on);
+    };
+    const onScroll = () => { past = window.scrollY > window.innerHeight * 0.5; upd(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    mobile.addEventListener ? mobile.addEventListener('change', upd) : mobile.addListener(upd);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { near = en.isIntersecting; upd(); }).observe(contactSec);
+    if (menuBtn) menuBtn.addEventListener('click', () => setTimeout(upd, 0));
+    onScroll();
+  }
+
   /* ---------- 12. Cookie notice; Yandex Metrica loads only after the visitor accepts ---------- */
   if (CFG.METRIKA_ID) {
     const KEY = 'mw-cookie-consent';

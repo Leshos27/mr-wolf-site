@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="file:///home/user/mr-wolf-site/_source/assets/site.css">
+<link rel="stylesheet" href="file:///home/user/mr-wolf-site/_source/assets/colors.css">
+<style>
+ html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0A0B0D}
+ .og{position:relative;isolation:isolate;width:1200px;height:630px;overflow:hidden;
+   background:radial-gradient(900px 520px at 78% 62%, var(--glow-c) 0%, transparent 60%), linear-gradient(180deg,#0B0D11,#07080A)}
+ .og .viz{position:absolute;left:auto;bottom:auto;right:-10px;top:15px;width:620px;height:600px;background:none;z-index:0}
+ .txt{z-index:1}
+ .txt{position:absolute;left:72px;top:64px;bottom:60px;width:600px;display:flex;flex-direction:column;justify-content:space-between}
+ .mark{font-family:var(--font-display);letter-spacing:.32em;font-size:22px;color:#E9EAEC;font-weight:500}
+ h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-.025em;color:#F3F3F1}
+ h1 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+ .sub{font-size:22px;color:#BFC4CB;display:flex;gap:14px;align-items:center}
+ .sub i{width:8px;height:8px;border-radius:50%;background:var(--a2);box-shadow:0 0 12px var(--a2)}
+ .line{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--a2),transparent);opacity:.7}
+</style></head>
+<body class="page-home"><div class="og" id="og"><div class="viz" id="v"></div>
+<div class="txt"><div class="mark">MR. WOLF</div><h1 id="h"></h1><div class="sub"><i></i><span id="s"></span></div></div><div class="line"></div></div>
+<script>
+const V={home:{scene:'portfolio',h:'Управляем <em>коммерческой и жилой</em> недвижимостью',s:'Москва и Московская область · mrwolfservice.ru',a1:'#A9C6E8',a2:'#D7BF93',g:'rgba(92,126,174,.30)',body:'page-home'},
+ commercial:{scene:'commercial',h:'Управление <em>коммерческой</em> недвижимостью',s:'Собственникам и арендаторам · mrwolfservice.ru',a1:'#CFE0F3',a2:'#8FB5DA',g:'rgba(92,126,174,.34)',body:'page-commercial'},
+ residential:{scene:'residential',h:'Управление <em>жилой</em> недвижимостью',s:'Квартиры, дома и дачи · mrwolfservice.ru',a1:'#F0E2C6',a2:'#D7BF93',g:'rgba(170,130,70,.30)',body:'page-residential'}};
+const k=location.hash.slice(1)||'home', c=V[k];
+document.body.className=c.body;
+const og=document.getElementById('og'); og.style.setProperty('--a1',c.a1); og.style.setProperty('--a2',c.a2); og.style.setProperty('--glow-c',c.g);
+document.getElementById('h').innerHTML=c.h; document.getElementById('s').textContent=c.s;
+const v=document.getElementById('v'); v.dataset.scene=c.scene; v.dataset.zoom=c.scene==='portfolio'?'1.3':'0.95'; v.dataset.cy='0.5';
+</script>
+<script src="file:///home/user/mr-wolf-site/_source/assets/viz.js"></script>
+</body></html>

@@ -28,7 +28,7 @@ def header(active, local=True):
         cur = ' aria-current="page"' if key == active else ''
         return f'<a href="{href}"{cur}>{label}</a>'
     links = [a('commercial.html', 'commercial', 'Коммерческая'), a('residential.html', 'residential', 'Жилая'), a('oneoff.html', 'oneoff', 'Разовые услуги'),
-             f'<a href="{pre}#quality">Качество</a>', f'<a href="{pre}#contact">Контакты</a>']
+             '<a href="index.html#quality">Качество</a>', f'<a href="{pre}#contact">Контакты</a>']
     nav = '\n      '.join(links)
     return f"""<header class="site-head" id="head">
   <div class="wrap head-row">
@@ -92,6 +92,13 @@ def contact(role, title='Нет нерешаемых вопросов', text='О
   </section>
 """
 
+# Mobile: a request button that stays at the bottom of the screen (pages with the form only).
+# {{PHONE_TEL}} / IF:PHONE are resolved by build.py.
+MOBILE_CTA = """<div class="m-cta" data-mcta>
+  <a class="btn" href="#contact">Оставить заявку <span class="arr" aria-hidden="true">→</span></a><!--IF:PHONE--><a class="btn btn--ghost m-call" href="tel:{{PHONE_TEL}}" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a><!--/IF:PHONE-->
+</div>
+"""
+
 def footer(local=True):
     pre = '' if local else 'index.html'
     return f"""<footer class="foot">
@@ -100,19 +107,20 @@ def footer(local=True):
     <div class="foot-grid">
       <div class="foot-brand">
         <span class="brand-name" data-brand>Mr. Wolf</span>
-        <p>Управление коммерческой и жилой недвижимостью. Один ответственный вместо десятков подрядчиков.</p>
+        <p>Управление коммерческой и жилой недвижимостью в Москве и Московской области.</p>
         <p class="foot-contacts"><span data-contact="city"></span><a data-contact="phone"></a><a data-contact="email"></a></p>
       </div>
       <nav class="foot-nav" aria-label="Разделы в подвале">
         <div><h4>Коммерческая</h4><a href="commercial.html#owner">Собственникам</a><a href="commercial.html#tenant">Арендаторам</a><a href="commercial.html#oneoff">Разовые услуги</a><a href="commercial.html#terms">Условия</a></div>
         <div><h4>Жилая</h4><a href="residential.html">Сдача под ключ</a><a href="residential.html#money">Оплата</a><a href="residential.html#oneoff">Разовые услуги</a><a href="residential.html#terms">Условия</a></div>
         <div><h4>Компания</h4><a href="index.html">Главная</a><a href="oneoff.html">Разовые услуги</a><a href="index.html#quality">Контроль качества</a><a href="{pre}#contact">Контакты</a></div>
+        <div><h4>Услуги</h4><!--SERVICE_LINKS--></div>
       </nav>
     </div>
     <div class="legal"><span>© <span data-year>2026</span> <span data-brand>Mr. Wolf</span> · <span data-operator></span></span><span class="legal-links"><a href="privacy.html">Политика обработки персональных данных</a><a href="consent.html">Согласие на обработку персональных данных</a></span></div>
   </div>
 </footer>
-<script src="assets/config.js"></script>
+{MOBILE_CTA if local else ''}<script src="assets/config.js"></script>
 <script src="assets/viz.js"></script>
 <script src="assets/site.js"></script>
 </body>

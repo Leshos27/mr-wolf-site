@@ -52,9 +52,54 @@ def cond(html):
 if not SITE.get('ONEOFF_CATALOG'):
     PAGES[3] = PAGES[3][:3] + ('Разовые услуги без абонемента: оперативно решаем практически любую задачу по квартире, дому, даче или коммерческому помещению. Позвоните или оставьте заявку.',) + PAGES[3][4:]
 
+import services as S
+BASE = f"https://{SITE['DOMAIN']}/" if SITE.get('DOMAIN') else ''
+JOBS = [dict(name=n, active=a, title=t, desc=d, body=b, role=r) for n, a, t, d, b, r in PAGES]
+for s in S.SERVICES:
+    href, dname, bcls, active = S.DIRS[s['dir']]
+    JOBS.append(dict(name=s['slug'], active=active, title=s['title'], desc=s['desc'], body=bcls + ' page-service', role=s['role'],
+                     main=S.render(s), crumbs=[(dname, href), (s['h1'], s['slug'] + '.html')], service=s['h1']))
+JOBS.append(dict(name='404', active=None, title='страница не найдена', desc='Такой страницы нет. Перейдите на главную или в нужный раздел.',
+                 body='page-oneoff page-404', role=None, noindex=True))
+CRUMBS = {'commercial': [('Коммерческая недвижимость', 'commercial.html')], 'residential': [('Жилая недвижимость', 'residential.html')],
+          'oneoff': [('Разовые услуги', 'oneoff.html')], 'privacy': [('Политика обработки персональных данных', 'privacy.html')],
+          'consent': [('Согласие на обработку персональных данных', 'consent.html')]}
+SERVICE_OF = {'commercial': 'Управление коммерческой недвижимостью', 'residential': 'Управление жилой недвижимостью', 'oneoff': 'Разовые услуги по недвижимости'}
+OG_OF = {'page-commercial': 'og-commercial.jpg', 'page-residential': 'og-residential.jpg'}
+AREA = [{'@type': 'City', 'name': 'Москва'}, {'@type': 'AdministrativeArea', 'name': 'Московская область'}]
+SERVICE_LINKS = ''.join(f'<a href="{x["slug"]}.html">{x["short"]}</a>' for x in S.SERVICES)
+
+def strip_tags(t): return H.unescape(re.sub(r'<[^>]+>', '', t)).strip()
+
+def schema(job, main, url):
+    # Schema.org JSON-LD: who we are, where the page sits, what service it describes, its FAQ
+    org = {'@type': 'Organization', '@id': BASE + '#org', 'name': SITE['BRAND'], 'url': BASE, 'areaServed': AREA,
+           'image': BASE + 'assets/og.jpg'}
+    if SITE.get('EMAIL'): org['email'] = SITE['EMAIL']
+    if SITE.get('PHONE'): org['telephone'] = SITE['PHONE']
+    graph = []
+    if job['name'] == 'index':
+        graph += [org, {'@type': 'WebSite', '@id': BASE + '#site', 'url': BASE, 'name': SITE['BRAND'], 'inLanguage': 'ru', 'publisher': {'@id': BASE + '#org'}}]
+    else:
+        crumbs = [('Главная', '')] + job.get('crumbs', CRUMBS.get(job['name'], []))
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': n, 'item': BASE + h} for i, (n, h) in enumerate(crumbs, 1)]})
+        name = job.get('service') or SERVICE_OF.get(job['name'])
+        if name:
+            graph.append({'@type': 'Service', 'name': name, 'description': job['desc'], 'url': url, 'areaServed': AREA,
+                          'provider': {'@type': 'Organization', '@id': BASE + '#org', 'name': SITE['BRAND'], 'url': BASE}})
+    qa = re.findall(r'<summary>(.*?)<i aria-hidden="true"></i></summary><p>(.*?)</p></details>', main, flags=re.S)
+    if qa:
+        graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': strip_tags(q),
+                      'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in qa]})
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1).replace('</', '<\\/')
+    return f'<script type="application/ld+json">\n{data}\n</script>\n'
+
 os.makedirs(OUT, exist_ok=True); os.makedirs(ART, exist_ok=True)
-for name, active, title, desc, body, role in PAGES:
-    main = open(os.path.join(SRC, f'{name}.body.html')).read()
+for job in JOBS:
+    name, active, title, desc, body, role = (job[k] for k in ('name', 'active', 'title', 'desc', 'body', 'role'))
+    main = job.get('main') or open(os.path.join(SRC, f'{name}.body.html')).read()
+    main = main.replace('<!--SERVICE_LINKS-->', SERVICE_LINKS)
     main = cond(main)
     main = main.replace('{{ANALYTICS_TEXT}}', ANALYTICS_ON if SITE.get('METRIKA_ID') else ANALYTICS_OFF)
     missing = []
@@ -67,12 +112,25 @@ for name, active, title, desc, body, role in PAGES:
     local = role is not None
     html = (P.HEAD.format(title=title, desc=desc, body=body) + P.header(active, local) + timeline_fix(main)
             + (P.contact(role) if local else '') + '</main>\n' + P.footer(local))
+    html = cond(html).replace('{{PHONE_TEL}}', H.escape(SITE['PHONE_TEL']))
     html = html.replace('<span data-operator></span>', f'<span>{H.escape(FOOT_OPERATOR)}</span>')
+    html = html.replace('<!--SERVICE_LINKS-->', SERVICE_LINKS)
+    # one address for the home page: links point to ./ instead of index.html
+    html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: f'href="./{m.group(1) or ""}"', html)
     if VERIFY and name == 'index':
         html = html.replace('<link rel="icon"', VERIFY + '<link rel="icon"', 1)
-    if SITE.get('DOMAIN'):
-        url = f"https://{SITE['DOMAIN']}/" + ('' if name == 'index' else f'{name}.html')
-        html = html.replace('<link rel="icon"', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<link rel="icon"', 1)
+    if BASE and not job.get('noindex'):
+        url = BASE + ('' if name == 'index' else f'{name}.html')
+        og = BASE + 'assets/' + next((v for k, v in OG_OF.items() if k in body), 'og.jpg')
+        html = html.replace('<link rel="icon"', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
+                            f'<meta property="og:site_name" content="{H.escape(SITE["BRAND"])}">\n<meta property="og:image" content="{og}">\n'
+                            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                            '<meta name="twitter:card" content="summary_large_image">\n<link rel="icon"', 1)
+        html = html.replace('</head>', schema(job, main, url) + '</head>', 1)
+    if job.get('noindex'):
+        # 404 is served at any address, so every relative link must start from the site root
+        html = html.replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"', 1)
+        html = re.sub(r'(href|src)="(?!https?:|#|/|mailto:|tel:|data:)(?:\./)?([^"]*)"', r'\1="/\2"', html)
     open(os.path.join(OUT, f'{name}.html'), 'w').write(html)
     if name == 'index':
         head = html.split('<head>', 1)[1].split('</head>', 1)[0]
@@ -91,7 +149,7 @@ for d in (OUT, ART):
 PUBLIC = {k: SITE[k] for k in ('BRAND', 'PHONE', 'TELEGRAM', 'WHATSAPP', 'EMAIL', 'HOURS', 'CITY', 'FORM_ENDPOINT', 'METRIKA_ID')}
 if SITE.get('DOMAIN'):
     base = f"https://{SITE['DOMAIN']}/"
-    pages = [base] + [base + f'{n}.html' for n in ('commercial', 'residential', 'oneoff', 'privacy', 'consent')]
+    pages = [base] + [base + f'{n}.html' for n in ('commercial', 'residential', 'oneoff')] + [base + f'{x["slug"]}.html' for x in S.SERVICES] + [base + f'{n}.html' for n in ('privacy', 'consent')]
     with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in pages) + '</urlset>\n')

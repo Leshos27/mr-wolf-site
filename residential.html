@@ -13,22 +13,110 @@
 <meta property="og:description" content="Управление квартирами и загородными домами: поиск жильцов, заявки, клининг, абонентское обслуживание и разовые услуги.">
 <link rel="canonical" href="https://mrwolfservice.ru/residential.html">
 <meta property="og:url" content="https://mrwolfservice.ru/residential.html">
+<meta property="og:site_name" content="Mr. Wolf">
+<meta property="og:image" content="https://mrwolfservice.ru/assets/og-residential.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/colors.css">
 <script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://mrwolfservice.ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Жилая недвижимость",
+     "item": "https://mrwolfservice.ru/residential.html"
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "name": "Управление жилой недвижимостью",
+   "description": "Управление квартирами и загородными домами: поиск жильцов, заявки, клининг, абонентское обслуживание и разовые услуги.",
+   "url": "https://mrwolfservice.ru/residential.html",
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Москва"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Московская область"
+    }
+   ],
+   "provider": {
+    "@type": "Organization",
+    "@id": "https://mrwolfservice.ru/#org",
+    "name": "Mr. Wolf",
+    "url": "https://mrwolfservice.ru/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Как вы выбираете жильцов?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Проводим показы сами, проверяем документы и обсуждаем с вами кандидатов до подписания договора. Заселяем по описи имущества с фотофиксацией."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Нужно ли согласовывать каждую работу?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нет. Мы договариваемся о лимите самостоятельных расходов на мелкие работы и действуем в его пределах. Крупные расходы согласуем с вами заранее."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем Оптимальный отличается от Премиального?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Оптимальный: разумное восстановление работоспособности с минимально необходимыми затратами. Премиальный: приоритет надёжности, ресурса, внешнего вида и снижения повторных расходов."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно передать несколько квартир?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Все объекты ведём по одной системе с общей отчётностью. Начать можно с пилота на 1–2 месяца."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="page-residential">
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site-head" id="head">
   <div class="wrap head-row">
-    <a class="brand" href="index.html" aria-label="На главную"><span class="brand-name" data-brand>Mr. Wolf</span><span class="brand-sub">Управление недвижимостью</span></a>
+    <a class="brand" href="./" aria-label="На главную"><span class="brand-name" data-brand>Mr. Wolf</span><span class="brand-sub">Управление недвижимостью</span></a>
     <nav class="nav" aria-label="Разделы">
       <a href="commercial.html">Коммерческая</a>
       <a href="residential.html" aria-current="page">Жилая</a>
       <a href="oneoff.html">Разовые услуги</a>
-      <a href="#quality">Качество</a>
+      <a href="./#quality">Качество</a>
       <a href="#contact">Контакты</a>
     </nav>
     <a class="btn btn--sm head-cta" href="#contact">Получить расчёт</a>
@@ -36,11 +124,11 @@
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu" hidden>
-  <a href="index.html">Главная</a>
+  <a href="./">Главная</a>
   <a href="commercial.html">Коммерческая</a>
   <a href="residential.html" aria-current="page">Жилая</a>
   <a href="oneoff.html">Разовые услуги</a>
-  <a href="#quality">Качество</a>
+  <a href="./#quality">Качество</a>
   <a href="#contact">Контакты</a>
   <a class="btn" href="#contact">Получить расчёт</a>
 </div>
@@ -51,7 +139,7 @@
     <div class="viz" data-scene="residential" data-cx="0.72" data-cy="0.36" data-cxm="0.5" data-cym="0.6" data-zoom="0.95" data-zoomm="1.05"></div>
     <div class="wrap p-hero-grid">
       <div class="p-hero-text">
-        <a class="crumb rise" href="index.html"><span aria-hidden="true">←</span> Главная</a>
+        <a class="crumb rise" href="./"><span aria-hidden="true">←</span> Главная</a>
         <span class="eyebrow rise" style="--i:1">Жилая недвижимость</span>
         <h1 class="rise" id="hero-h" style="--i:2">Управление жилой недвижимостью</h1>
         <p class="lead rise" style="--i:3">Находим жильцов, решаем их вопросы, организуем ремонт и клининг. Вы получаете отчёт, а не звонки.</p>
@@ -98,7 +186,7 @@
           <span class="eyebrow">Форматы</span>
           <h2 class="h2" id="fmt-h">Два формата управления</h2>
         </div>
-        <p>Сдаёте жильё или держите его для себя: в обоих случаях за объектом смотрит один ответственный управляющий.</p>
+        <p>Сдаёте жильё или держите его для себя: выберите подходящий формат.</p>
       </div>
       <div class="formats">
         <article class="card format">
@@ -137,40 +225,13 @@
         </div>
         <p>Каждый этап сдачи квартиры мы ведём сами. Вы получаете решения на согласование и деньги на счёт.</p>
       </div>
-      <div class="timeline" data-timeline style="--n:6" role="list">
+      <div class="timeline" data-timeline style="--n:5" role="list">
         <span class="bar" aria-hidden="true"></span>
         <div class="ti" role="listitem"><span class="t-k">01</span><h3>Подготовка</h3><p>Клининг, мелкий ремонт, фото для объявления.</p></div>
         <div class="ti" role="listitem"><span class="t-k">02</span><h3>Поиск</h3><p>Объявления, показы, проверка документов жильцов.</p></div>
         <div class="ti" role="listitem"><span class="t-k">03</span><h3>Заселение</h3><p>Договор, опись имущества, акт и ключи.</p></div>
         <div class="ti" role="listitem"><span class="t-k">04</span><h3>Проживание</h3><p>Заявки жильцов, контроль оплаты, плановые визиты.</p></div>
-        <div class="ti" role="listitem"><span class="t-k">05</span><h3>Счёт и отчёт</h3><p>В начале месяца: абонентская плата и работы прошлого месяца.</p></div>
-        <div class="ti" role="listitem"><span class="t-k">06</span><h3>Выезд</h3><p>Приёмка по описи и подготовка к следующим жильцам.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ QUALITY ============ -->
-  <section class="section" style="padding-top: 0" id="quality" aria-labelledby="qc-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Контроль качества</span>
-          <h2 class="h2" id="qc-h">Независимая служба контроля качества</h2>
-        </div>
-        <p>Служба контроля качества не зависит от исполнителей. Она проверяет каждую выполненную задачу: всё ли сделано по заявке и по выбранному стандарту. Отчёт уходит вам только после её проверки, а если есть недочёты, работа возвращается подрядчику на доработку.</p>
-      </div>
-      <ol class="qc">
-        <li class="card"><span class="qc-k">01</span><h3>Подрядчик выполнил задачу</h3><p>Закрывает заявку и прикладывает фото до и после.</p></li>
-        <li class="card"><span class="qc-k">02</span><h3>Служба контроля качества проверяет</h3><p>Сверяет результат с заявкой, фотографиями и выбранным стандартом.</p></li>
-        <li class="card"><span class="qc-k">03</span><h3>Вы получаете проверенный отчёт</h3><p>Фото, акт и отметка о проверке в истории объекта.</p></li>
-      </ol>
-      <div class="audit">
-        <div class="audit-text">
-          <span class="audit-k">Отдельная услуга</span>
-          <h3>Ревизия работ сторонних подрядчиков</h3>
-          <p>Проверим качество работ, которые выполнили не наши подрядчики: ремонт, отделку, монтаж, клининг, обслуживание. Специалист службы контроля качества осмотрит объект, сверит результат с договором или сметой и передаст вам отчёт с фото и списком замечаний.</p>
-        </div>
-        <a class="btn" href="#contact" data-role="Ревизия работ подрядчика">Заказать ревизию <span class="arr" aria-hidden="true">→</span></a>
+        <div class="ti" role="listitem"><span class="t-k">05</span><h3>Выезд</h3><p>Приёмка по описи и подготовка к следующим жильцам.</p></div>
       </div>
     </div>
   </section>
@@ -275,7 +336,6 @@
       </div>
 
     </div>
-    </div>
   </section>
 
   <!-- ============ TERMS ============ -->
@@ -291,10 +351,10 @@
         <div><dt>Абонентская плата</dt><dd><b>Фиксированная сумма в месяц</b><span>Оплачивается в начале месяца, считаем после знакомства с объектом</span></dd></div>
         <div><dt>Поиск жильцов</dt><dd><b>Оплачивается отдельно</b><span>Разовый платёж за найденных жильцов</span></dd></div>
         <div><dt>Сопровождение без сдачи</dt><dd><b>Та же абонентская плата</b><span>Зависит от объекта и частоты визитов</span></dd></div>
-        <div><dt>Ремонт, клининг, материалы</dt><dd><b>По факту выполненных работ</b><span>Счётом в начале следующего месяца, с чеками и актами</span></dd></div>
+        <div><dt>Ремонт, клининг, материалы</dt><dd><b>По факту выполненных работ</b><span>С чеками, актами и фото</span></dd></div>
         <div><dt>Лимит расходов</dt><dd><b>Согласуем заранее</b><span>Крупные траты только после вашего согласия</span></dd></div>
         <div><dt>Стандарт</dt><dd><b>Оптимальный или Премиальный</b><span>Выбирается один раз до начала работы</span></dd></div>
-        <div><dt>Схема оплаты</dt><dd><b>Обсуждаем индивидуально</b><span>Например, аренда напрямую вам, а нам один счёт в месяц</span></dd></div>
+        <div><dt>Схема оплаты</dt><dd><b>Обсуждаем индивидуально</b><span>Подберём удобный вам формат</span></dd></div>
       </dl>
     </div>
   </section>
@@ -308,12 +368,10 @@
         <div><a class="btn btn--ghost" href="#contact">Задать вопрос <span class="arr" aria-hidden="true">→</span></a></div>
       </div>
       <div class="faq-list">
-        <details open><summary>Как устроена оплата?<i aria-hidden="true"></i></summary><p>Схему обсуждаем индивидуально. Например, аренду жильцы платят напрямую вам, а вы в начале месяца оплачиваете нам один счёт: абонентскую плату и работы прошлого месяца, с чеками, актами и фото.</p></details>
-        <details><summary>Как вы выбираете жильцов?<i aria-hidden="true"></i></summary><p>Проводим показы сами, проверяем документы и обсуждаем с вами кандидатов до подписания договора. Заселяем по описи имущества с фотофиксацией.</p></details>
+        <details open><summary>Как вы выбираете жильцов?<i aria-hidden="true"></i></summary><p>Проводим показы сами, проверяем документы и обсуждаем с вами кандидатов до подписания договора. Заселяем по описи имущества с фотофиксацией.</p></details>
         <details><summary>Нужно ли согласовывать каждую работу?<i aria-hidden="true"></i></summary><p>Нет. Мы договариваемся о лимите самостоятельных расходов на мелкие работы и действуем в его пределах. Крупные расходы согласуем с вами заранее.</p></details>
         <details><summary>Чем Оптимальный отличается от Премиального?<i aria-hidden="true"></i></summary><p>Оптимальный: разумное восстановление работоспособности с минимально необходимыми затратами. Премиальный: приоритет надёжности, ресурса, внешнего вида и снижения повторных расходов.</p></details>
-        <details><summary>Как я узнаю, что работа сделана?<i aria-hidden="true"></i></summary><p>Сначала работу проверяет наша независимая служба контроля качества. Только после этого вы получаете фотоотчёт, акт и запись в истории объекта: что делали, когда, кто и за сколько.</p></details>
-        <details><summary>Можно передать несколько квартир?<i aria-hidden="true"></i></summary><p>Да. Квартиры, апартаменты, дома и дачи ведём по одной системе: один контакт, общая отчётность. Начать можно с пилота на 1–2 месяца.</p></details>
+        <details><summary>Можно передать несколько квартир?<i aria-hidden="true"></i></summary><p>Да. Все объекты ведём по одной системе с общей отчётностью. Начать можно с пилота на 1–2 месяца.</p></details>
       </div>
     </div>
   </section>
@@ -379,18 +437,22 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <span class="brand-name" data-brand>Mr. Wolf</span>
-        <p>Управление коммерческой и жилой недвижимостью. Один ответственный вместо десятков подрядчиков.</p>
+        <p>Управление коммерческой и жилой недвижимостью в Москве и Московской области.</p>
         <p class="foot-contacts"><span data-contact="city"></span><a data-contact="phone"></a><a data-contact="email"></a></p>
       </div>
       <nav class="foot-nav" aria-label="Разделы в подвале">
         <div><h4>Коммерческая</h4><a href="commercial.html#owner">Собственникам</a><a href="commercial.html#tenant">Арендаторам</a><a href="commercial.html#oneoff">Разовые услуги</a><a href="commercial.html#terms">Условия</a></div>
         <div><h4>Жилая</h4><a href="residential.html">Сдача под ключ</a><a href="residential.html#money">Оплата</a><a href="residential.html#oneoff">Разовые услуги</a><a href="residential.html#terms">Условия</a></div>
-        <div><h4>Компания</h4><a href="index.html">Главная</a><a href="oneoff.html">Разовые услуги</a><a href="index.html#quality">Контроль качества</a><a href="#contact">Контакты</a></div>
+        <div><h4>Компания</h4><a href="./">Главная</a><a href="oneoff.html">Разовые услуги</a><a href="./#quality">Контроль качества</a><a href="#contact">Контакты</a></div>
+        <div><h4>Услуги</h4><a href="poisk-arendatora.html">Поиск арендатора</a><a href="sdat-kvartiru.html">Сдать квартиру</a><a href="obsluzhivanie-doma.html">Обслуживание дома и дачи</a><a href="zhiroudalenie.html">Жироудаление</a><a href="moyka-fasadov.html">Мойка окон и фасадов</a><a href="priemka-remonta.html">Приёмка ремонта</a></div>
       </nav>
     </div>
     <div class="legal"><span>© <span data-year>2026</span> <span data-brand>Mr. Wolf</span> · <span>ИП Вертепова А. А., ИНН 771890460420</span></span><span class="legal-links"><a href="privacy.html">Политика обработки персональных данных</a><a href="consent.html">Согласие на обработку персональных данных</a></span></div>
   </div>
 </footer>
+<div class="m-cta" data-mcta>
+  <a class="btn" href="#contact">Оставить заявку <span class="arr" aria-hidden="true">→</span></a>
+</div>
 <script src="assets/config.js"></script>
 <script src="assets/viz.js"></script>
 <script src="assets/site.js"></script>
