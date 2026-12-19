@@ -165,7 +165,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gate-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px var(--gutter); align-items: end; }
 .gate-head h1 { grid-column: 1 / span 8; font-size: clamp(2.125rem, 1rem + 3vw, 3.875rem); line-height: 1.08; font-weight: 500; letter-spacing: -0.02em; }
 .gate-head p { grid-column: 9 / span 4; color: var(--muted); font-size: var(--t-lead); line-height: 1.5; min-width: 0; }
-.tiles { display: flex; gap: 16px; height: clamp(420px, min(40vw, calc(100svh - 300px)), 640px); }
+.tiles { display: flex; gap: 16px; height: clamp(500px, min(40vw, calc(100svh - 300px)), 640px); }
 .tile {
   --tile-acc: var(--steel);
   position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end;

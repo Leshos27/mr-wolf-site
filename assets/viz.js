@@ -118,7 +118,18 @@
     const build = !!el.closest('.tile, .p-hero') && r0.top < window.innerHeight && r0.bottom > 0;
     const OFF = build ? 0 : 6;
 
+    // data-band="tile": on desktop the scene is sized to the free space between the tile's tag and its title
+    let bandT = 0, bandB = 0;
+    const measureBand = () => {
+      bandT = bandB = 0;
+      const tile = el.dataset.band === 'tile' && window.innerWidth > 960 && el.closest('.tile');
+      if (!tile) return;
+      const tr = tile.getBoundingClientRect(), top = tile.querySelector('.tile-top'), body = tile.querySelector('.tile-body');
+      if (top) bandT = top.getBoundingClientRect().bottom - tr.top + 8;
+      if (body) bandB = tr.bottom - body.getBoundingClientRect().top - 24;
+    };
     const resize = () => {
+      measureBand();
       const r = el.getBoundingClientRect();
       DPR = Math.min(2, window.devicePixelRatio || 1);
       W = Math.max(1, r.width); H = Math.max(1, r.height);
@@ -139,9 +150,10 @@
       const D = R * 3.4 + maxH;
       // cards that change width (commercial objects) keep the scene the same size: it follows the height
       const fitH = el.dataset.fit === 'h';
-      const base = fitH ? Math.min(W * 1.5, H * 0.82) : Math.min(W, H * 1.25);
+      const HB = bandT || bandB ? Math.max(80, H - bandT - bandB) : H;
+      const base = fitH ? Math.min(W * 1.5, H * 0.82) : Math.min(W, HB * 1.25);
       const f = base * 0.62 * (fitH ? zoom / 1.5 : zoom) * (strip ? 1.35 : 1) * D / (R * 2 + maxH * 0.6);
-      return { cx: W * cxF, cy: H * cyF, yaw, pitch, D, f, cyW: maxH * 0.42 };
+      return { cx: W * cxF, cy: bandT || bandB ? bandT + HB * cyF : H * cyF, yaw, pitch, D, f, cyW: maxH * 0.42 };
     };
     const proj = (c, x, y, z) => {
       const cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
