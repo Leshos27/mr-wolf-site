@@ -35,7 +35,7 @@
   --t-h1: clamp(2.375rem, 1.1rem + 4.4vw, 5.5rem);
 
   --gutter: clamp(16px, 3.4vw, 56px);
-  --section: clamp(96px, 11vw, 176px);
+  --section: clamp(64px, 7vw, 112px);
   --r: 22px;
   --r-lg: 30px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -201,8 +201,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- sections ---------- */
 .section { padding-block: var(--section); }
-.section--tight { padding-block: clamp(64px, 8vw, 112px); }
-.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px var(--gutter); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.section--tight { padding-block: clamp(48px, 5.5vw, 80px); }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px var(--gutter); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
 .sec-head > div { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .sec-head > p { grid-column: 8 / span 5; color: var(--muted); min-width: 0; max-width: 46ch; }
 .card { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: var(--r); position: relative; }

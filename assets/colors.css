@@ -422,3 +422,4 @@ mark.todo { background: color-mix(in srgb, var(--danger) 18%, transparent); colo
 @media (min-width: 961px) {
   .tile-foot { min-height: 114px; justify-content: flex-end; }
 }
+.nw { white-space: nowrap; }
