@@ -278,7 +278,7 @@
   /* ---------- 6b. Reveal on scroll: a short fade with a small rise ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     const SEL = ['.sec-head > *', '.pillar', '.svc > li', '.obj', '.aud > button', '.money-text', '.statement', '.timeline',
-      '.formats > .format', '.terms2 > .card', '.qc > li', '.audit', '.cat-group', '.oneoff-strip', '.oneoff > li', '.oneoff-foot', '.res-objects > .obj', '.obj-row', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
+      '.formats > .format', '.terms2 > .card', '.qc > li', '.ben-list > li', '.compare', '.audit', '.cat-group', '.oneoff-strip', '.oneoff > li', '.oneoff-foot', '.res-objects > .obj', '.obj-row', '.spec-hero', '.spec-grid > .spec', '.std-grid > *', '.faq-grid > *', '.contact-card',
       '.split > *', '.next', '.price-foot', '.foot-grid > *'];
     const els = $$(SEL.join(','));
     els.forEach((el) => {
