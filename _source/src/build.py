@@ -158,4 +158,18 @@ if SITE.get('DOMAIN'):
 for d in (OUT, ART):
     with open(os.path.join(d, 'assets', 'config.js'), 'w') as f:
         f.write('/* Generated from src/site_config.py */\nwindow.SITE_CONFIG = ' + json.dumps(PUBLIC, ensure_ascii=False, indent=2) + ';\n')
+# Cache busting: the host tells browsers to keep CSS/JS for a year, so every build stamps their URLs with a content hash
+import hashlib
+def stamp(d):
+    tags = {}
+    for f in ('site.css', 'colors.css', 'config.js', 'viz.js', 'site.js'):
+        fp = os.path.join(d, 'assets', f)
+        if os.path.exists(fp): tags[f] = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:10]
+    for f in os.listdir(d):
+        if not f.endswith('.html') or f.startswith('yandex_'): continue
+        fp = os.path.join(d, f); h = open(fp).read()
+        h = re.sub(r'((?:href|src)="/?assets/)(site\.css|colors\.css|config\.js|viz\.js|site\.js)(?:\?v=[0-9a-f]+)?"',
+                   lambda m: f'{m.group(1)}{m.group(2)}?v={tags[m.group(2)]}"', h)
+        open(fp, 'w').write(h)
+for d in (OUT, ART): stamp(d)
 print('built', OUT, ART)

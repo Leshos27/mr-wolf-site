@@ -32,7 +32,7 @@ def header(active, local=True):
     nav = '\n      '.join(links)
     return f"""<header class="site-head" id="head">
   <div class="wrap head-row">
-    <a class="brand" href="index.html" aria-label="На главную"><span class="brand-name" data-brand>Mr. Wolf</span><span class="brand-sub">Управление недвижимостью</span></a>
+    <a class="brand" href="index.html" aria-label="На главную"><span class="brand-name" data-brand>Mr. Wolf</span><span class="brand-sub">Personal Estate &amp; Life Management</span></a>
     <nav class="nav" aria-label="Разделы">
       {nav}
     </nav>

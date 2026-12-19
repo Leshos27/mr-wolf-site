@@ -27,6 +27,19 @@
   };
   walk(document.body);
 
+  /* ---------- 2a. Header fit: hide the tagline, then the CTA, then the links when they do not fit ---------- */
+  const headRow = $('.head-row');
+  if (headRow) {
+    const STEPS = ['hs1', 'hs2', 'hs3'];
+    const fitHead = () => {
+      headRow.classList.remove(...STEPS);
+      for (let i = 0; i < STEPS.length && headRow.scrollWidth > headRow.clientWidth + 1; i++) headRow.classList.add(...STEPS.slice(0, i + 1));
+    };
+    fitHead();
+    window.addEventListener('resize', fitHead);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHead);
+  }
+
   /* ---------- 2. Header & mobile menu ---------- */
   const head = $('#head');
   if (head) {
