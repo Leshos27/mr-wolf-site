@@ -8,5 +8,5 @@ window.SITE_CONFIG = {
   "HOURS": "",
   "CITY": "Москва и Московская область",
   "FORM_ENDPOINT": "form.php",
-  "METRIKA_ID": ""
+  "METRIKA_ID": "115209088"
 };

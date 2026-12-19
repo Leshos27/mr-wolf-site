@@ -171,8 +171,8 @@
           </dl>
         </div>
         <form class="form" data-form novalidate>
-          <div class="field"><label for="f-name">Как к вам обращаться</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required><span class="err" data-err="name"></span></div>
-          <div class="field"><label for="f-contact">Телефон или Telegram</label><input id="f-contact" name="contact" type="text" autocomplete="tel" maxlength="80" required><span class="err" data-err="contact"></span></div>
+          <div class="field"><label for="f-name">Как к вам обращаться</label><input id="f-name" class="ym-disable-keys" name="name" type="text" autocomplete="name" maxlength="80" required><span class="err" data-err="name"></span></div>
+          <div class="field"><label for="f-contact">Телефон или Telegram</label><input id="f-contact" class="ym-disable-keys" name="contact" type="text" autocomplete="tel" maxlength="80" required><span class="err" data-err="contact"></span></div>
           <div class="field"><label for="f-role">Кто вы</label>
             <select id="f-role" name="role">
             <option selected>Собственник квартиры или дома</option>
@@ -183,7 +183,7 @@
             <option>Другое</option>
             </select>
           </div>
-          <div class="field"><label for="f-msg">Коротко об объекте и задаче</label><textarea id="f-msg" name="msg" rows="4" maxlength="2000"></textarea></div>
+          <div class="field"><label for="f-msg">Коротко об объекте и задаче</label><textarea id="f-msg" class="ym-disable-keys" name="msg" rows="4" maxlength="2000"></textarea></div>
           <div class="hp" aria-hidden="true"><label for="f-company">Компания</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="field field--check">
             <label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
