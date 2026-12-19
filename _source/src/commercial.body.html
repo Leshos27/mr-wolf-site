@@ -260,13 +260,20 @@
           <span class="eyebrow">Без абонемента</span>
           <h2 class="h2" id="oneoff-h">Разовые услуги</h2>
         </div>
-        <p>Отдельную работу можно заказать без абонентского обслуживания. Оплата по факту, проверка службой контроля качества и отчёт с фото остаются.</p>
+<!--IF:ONEOFF_CATALOG-->        <p>Отдельную работу можно заказать без абонентского обслуживания. Оплата по факту, проверка службой контроля качества и отчёт с фото остаются.</p><!--ELSE:ONEOFF_CATALOG-->        <p>Отдельную задачу можно решить без абонентского обслуживания. {{BRAND}} оперативно справится практически с любым вопросом по объекту.</p><!--/IF:ONEOFF_CATALOG-->
       </div>
+<!--IF:ONEOFF_CATALOG-->
       <ul class="oneoff"><li class="card">Уборка после ремонта</li><li class="card">Жироудаление и чистка вытяжки</li><li class="card">Мойка окон и фасадов промышленными альпинистами</li><li class="card">Мелкий ремонт и покраска</li><li class="card">Замена замков и доводчиков</li><li class="card">Вывоз мусора и старой мебели</li></ul>
       <div class="oneoff-foot">
         <p>Здесь самые частые задачи. Полный список, в том числе ревизия работ сторонних подрядчиков, на странице разовых услуг.</p>
         <div class="oneoff-btns"><a class="btn" href="oneoff.html">Все разовые услуги <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="#contact" data-role="Разовая услуга">Заказать</a></div>
+  <!--ELSE:ONEOFF_CATALOG-->
+      <div class="oneoff-foot">
+        <p>Позвоните или оставьте заявку: предложим решение, цену и срок.</p>
+        <div class="oneoff-btns"><a class="btn" href="#contact" data-role="Разовая услуга">Оставить заявку <span class="arr" aria-hidden="true">→</span></a><!--IF:PHONE--><a class="btn btn--ghost" href="tel:{{PHONE_TEL}}">Позвонить {{PHONE}}</a><!--/IF:PHONE--><a class="btn btn--ghost" href="oneoff.html">Подробнее</a></div>
       </div>
+<!--/IF:ONEOFF_CATALOG-->
+    </div>
     </div>
   </section>
 

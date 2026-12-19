@@ -8,11 +8,17 @@
         <a class="crumb rise" href="index.html"><span aria-hidden="true">←</span> Главная</a>
         <span class="eyebrow rise" style="--i:1">Без абонемента</span>
         <h1 class="rise" id="hero-h" style="--i:2">Разовые услуги</h1>
-        <p class="lead rise" style="--i:3">Одна задача без абонентского обслуживания. Исполнитель из проверенной базы, проверка службой контроля качества и отчёт с фото. Для квартир, домов, дач и коммерческих помещений.</p>
+<!--IF:ONEOFF_CATALOG-->        <p class="lead rise" style="--i:3">Одна задача без абонентского обслуживания. Исполнитель из проверенной базы, проверка службой контроля качества и отчёт с фото. Для квартир, домов, дач и коммерческих помещений.</p>
         <div class="p-hero-actions rise" style="--i:4">
           <a class="btn" href="#contact" data-role="Разовая услуга">Описать задачу <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="#catalog">Смотреть услуги</a>
         </div>
+<!--ELSE:ONEOFF_CATALOG-->        <p class="lead rise" style="--i:3">{{BRAND}} оперативно решает практически любую задачу, связанную с недвижимостью: квартирой, домом, дачей или коммерческим помещением. Позвоните или оставьте заявку.</p>
+        <div class="p-hero-actions rise" style="--i:4">
+          <a class="btn" href="#contact" data-role="Разовая услуга">Оставить заявку <span class="arr" aria-hidden="true">→</span></a>
+          <!--IF:PHONE--><a class="btn btn--ghost" href="tel:{{PHONE_TEL}}">Позвонить {{PHONE}}</a><!--/IF:PHONE-->
+        </div>
+<!--/IF:ONEOFF_CATALOG-->
       </div>
       <dl class="p-hero-side rise" style="--i:5">
         <div><dt>Абонемент</dt><dd>Не нужен</dd></div>
@@ -23,6 +29,7 @@
     </div>
   </section>
 
+<!--IF:ONEOFF_CATALOG-->
   <!-- ============ CATALOGUE ============ -->
   <section class="section" id="catalog" aria-labelledby="cat-h">
     <div class="wrap">
@@ -59,6 +66,22 @@
     </div>
   </section>
 
+<!--ELSE:ONEOFF_CATALOG-->
+  <!-- ============ ANY TASK (catalogue hidden: ONEOFF_CATALOG = False) ============ -->
+  <section class="section" id="any" aria-labelledby="any-h">
+    <div class="wrap">
+      <div class="audit audit--cta">
+        <div class="audit-text">
+          <span class="audit-k">Любая задача</span>
+          <h2 id="any-h">Опишите задачу своими словами</h2>
+          <p>Не нужно искать её в списке. Подберём исполнителя, проверим результат и пришлём отчёт с фото. Стоимость по запросу.</p>
+        </div>
+        <div class="oneoff-btns"><a class="btn" href="#contact" data-role="Разовая услуга">Оставить заявку <span class="arr" aria-hidden="true">→</span></a><!--IF:PHONE--><a class="btn btn--ghost" href="tel:{{PHONE_TEL}}">Позвонить {{PHONE}}</a><!--/IF:PHONE--></div>
+      </div>
+    </div>
+  </section>
+
+<!--/IF:ONEOFF_CATALOG-->
   <!-- ============ HOW ============ -->
   <section class="section" style="padding-top: 0" aria-labelledby="how-h">
     <div class="wrap">

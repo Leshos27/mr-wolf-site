@@ -39,9 +39,23 @@ ANALYTICS_ON = ('<p>2.3. Сайт использует сервис веб-ан�
 FOOT_OPERATOR = ', '.join(x for x in (SITE.get('OPERATOR_SHORT', ''), ('ИНН ' + SITE['OPERATOR_INN']) if SITE.get('OPERATOR_INN') else '') if x)
 VERIFY = f'<meta name="yandex-verification" content="{H.escape(SITE["YANDEX_VERIFICATION"])}">\n' if SITE.get('YANDEX_VERIFICATION') else ''
 
+# Optional blocks: <!--IF:KEY-->shown when SITE[KEY] is set<!--ELSE:KEY-->otherwise<!--/IF:KEY-->  (ELSE part is optional)
+SITE.setdefault('PHONE_TEL', re.sub(r'[^\d+]', '', SITE.get('PHONE', '')))
+def cond(html):
+    def pick(m):
+        yes, _, no = m.group(2).partition(f'<!--ELSE:{m.group(1)}-->')
+        return yes if SITE.get(m.group(1)) else no
+    while True:  # repeat for nested blocks
+        out = re.sub(r'<!--IF:([A-Z_]+)-->(.*?)<!--/IF:\1-->', pick, html, flags=re.S)
+        if out == html: return out
+        html = out
+if not SITE.get('ONEOFF_CATALOG'):
+    PAGES[3] = PAGES[3][:3] + ('Разовые услуги без абонемента: оперативно решаем практически любую задачу по квартире, дому, даче или коммерческому помещению. Позвоните или оставьте заявку.',) + PAGES[3][4:]
+
 os.makedirs(OUT, exist_ok=True); os.makedirs(ART, exist_ok=True)
 for name, active, title, desc, body, role in PAGES:
     main = open(os.path.join(SRC, f'{name}.body.html')).read()
+    main = cond(main)
     main = main.replace('{{ANALYTICS_TEXT}}', ANALYTICS_ON if SITE.get('METRIKA_ID') else ANALYTICS_OFF)
     missing = []
     def fill(m):
