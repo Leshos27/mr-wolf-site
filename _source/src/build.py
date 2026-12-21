@@ -19,6 +19,8 @@ PAGES = [
    'Собственник квартиры или дома'),
   ('oneoff', 'oneoff', 'разовые услуги', 'Разовые услуги без абонемента: уборка, ремонт, мастер на час, сантехника и электрика, высотные работы, вывоз, ревизия работ сторонних подрядчиков.', 'page-oneoff',
    'Разовая услуга'),
+  ('about', 'about', 'о компании', 'Mr. Wolf — управление коммерческой и жилой недвижимостью в Москве и Московской области. Откуда мы и во что верим.', 'page-about',
+   'Другое'),
   ('privacy', 'privacy', 'политика обработки персональных данных', 'Политика в отношении обработки персональных данных.', 'page-legal', None),
   ('consent', 'consent', 'согласие на обработку персональных данных', 'Согласие на обработку персональных данных.', 'page-legal', None),
 ]
@@ -62,7 +64,7 @@ for s in S.SERVICES:
 JOBS.append(dict(name='404', active=None, title='страница не найдена', desc='Такой страницы нет. Перейдите на главную или в нужный раздел.',
                  body='page-oneoff page-404', role=None, noindex=True))
 CRUMBS = {'commercial': [('Коммерческая недвижимость', 'commercial.html')], 'residential': [('Жилая недвижимость', 'residential.html')],
-          'oneoff': [('Разовые услуги', 'oneoff.html')], 'privacy': [('Политика обработки персональных данных', 'privacy.html')],
+          'oneoff': [('Разовые услуги', 'oneoff.html')], 'about': [('О компании', 'about.html')], 'privacy': [('Политика обработки персональных данных', 'privacy.html')],
           'consent': [('Согласие на обработку персональных данных', 'consent.html')]}
 SERVICE_OF = {'commercial': 'Управление коммерческой недвижимостью', 'residential': 'Управление жилой недвижимостью', 'oneoff': 'Разовые услуги по недвижимости'}
 OG_OF = {'page-commercial': 'og-commercial.jpg', 'page-residential': 'og-residential.jpg'}
@@ -149,7 +151,7 @@ for d in (OUT, ART):
 PUBLIC = {k: SITE[k] for k in ('BRAND', 'PHONE', 'TELEGRAM', 'WHATSAPP', 'EMAIL', 'HOURS', 'CITY', 'FORM_ENDPOINT', 'METRIKA_ID')}
 if SITE.get('DOMAIN'):
     base = f"https://{SITE['DOMAIN']}/"
-    pages = [base] + [base + f'{n}.html' for n in ('commercial', 'residential', 'oneoff')] + [base + f'{x["slug"]}.html' for x in S.SERVICES] + [base + f'{n}.html' for n in ('privacy', 'consent')]
+    pages = [base] + [base + f'{n}.html' for n in ('commercial', 'residential', 'oneoff')] + [base + f'{x["slug"]}.html' for x in S.SERVICES] + [base + 'about.html'] + [base + f'{n}.html' for n in ('privacy', 'consent')]
     with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in pages) + '</urlset>\n')
