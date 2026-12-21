@@ -316,6 +316,29 @@
     });
   });
 
+  /* ---------- 7b. Benefit examples: switch by hand or by themselves (a progress line on the active tab;
+     its end moves to the next example; hover, focus and being off-screen pause it) ---------- */
+  $$('[data-cases]').forEach((box) => {
+    const cases = $$('[data-case]', box), tabs = $$('[data-case-tab]', box);
+    if (cases.length < 2) return;
+    let i = 0;
+    const show = (n) => {
+      i = (n + cases.length) % cases.length;
+      cases.forEach((c, k) => { c.classList.toggle('is-on', k === i); c.toggleAttribute('aria-hidden', k !== i); });
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-pressed', String(k === i)); t.classList.toggle('run', false); });
+      void tabs[i].offsetWidth;
+      tabs[i].classList.add('run');
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => show(k));
+      t.addEventListener('animationend', () => { if (t.classList.contains('is-on')) show(i + 1); });
+    });
+    if ('IntersectionObserver' in window) {
+      box.classList.add('idle');
+      new IntersectionObserver(([en]) => box.classList.toggle('idle', !en.isIntersecting), { threshold: 0.4 }).observe(box);
+    }
+  });
+
   /* ---------- 8. Timelines: a light runs through the stages ---------- */
   function startTimelines() {
     $$('[data-timeline]').forEach((tl) => {

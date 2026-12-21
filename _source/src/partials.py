@@ -28,7 +28,7 @@ def header(active, local=True):
         cur = ' aria-current="page"' if key == active else ''
         return f'<a href="{href}"{cur}>{label}</a>'
     links = [a('commercial.html', 'commercial', 'Коммерческая'), a('residential.html', 'residential', 'Жилая'), a('oneoff.html', 'oneoff', 'Разовые услуги'),
-             '<a href="index.html#quality">Качество</a>', f'<a href="{pre}#contact">Контакты</a>']
+             '<a href="index.html#quality">Качество</a>', a('about.html', 'about', 'О компании'), f'<a href="{pre}#contact">Контакты</a>']
     nav = '\n      '.join(links)
     return f"""<header class="site-head" id="head">
   <div class="wrap head-row">
@@ -113,7 +113,7 @@ def footer(local=True):
       <nav class="foot-nav" aria-label="Разделы в подвале">
         <div><h4>Коммерческая</h4><a href="commercial.html#owner">Собственникам</a><a href="commercial.html#tenant">Арендаторам</a><a href="commercial.html#oneoff">Разовые услуги</a><a href="commercial.html#terms">Условия</a></div>
         <div><h4>Жилая</h4><a href="residential.html">Сдача под ключ</a><a href="residential.html#money">Оплата</a><a href="residential.html#oneoff">Разовые услуги</a><a href="residential.html#terms">Условия</a></div>
-        <div><h4>Компания</h4><a href="index.html">Главная</a><a href="oneoff.html">Разовые услуги</a><a href="index.html#quality">Контроль качества</a><a href="{pre}#contact">Контакты</a></div>
+        <div><h4>Компания</h4><a href="about.html">О компании</a><a href="index.html">Главная</a><a href="oneoff.html">Разовые услуги</a><a href="index.html#quality">Контроль качества</a><a href="{pre}#contact">Контакты</a></div>
         <div><h4>Услуги</h4><!--SERVICE_LINKS--></div>
       </nav>
     </div>
