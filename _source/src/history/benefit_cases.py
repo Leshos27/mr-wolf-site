@@ -9,7 +9,7 @@ def case_html(n, title, self_rows, us_rows, on):
             f'<div class="cmp-cols">'
             f'<div class="cmp-col cmp-self"><span class="cmp-k">Своими силами</span><ul>{rows(self_rows)}</ul><div class="cmp-total"><span>Итого</span><b>{money(ts)}</b></div></div>'
             f'<div class="cmp-col cmp-us"><span class="cmp-k">С Mr. Wolf</span><ul>{rows(us_rows)}</ul><div class="cmp-total"><span>Итого</span><b>{money(tu)}</b></div></div>'
-            f'</div><p class="cmp-save"><span>Разница в этом примере</span><b>{money(ts - tu)}</b></p></div>')
+            f'</div><p class="cmp-save"><span>Ваша выгода</span><b>{money(ts - tu)}</b></p></div>')
 
 def block(ind, prefix, items, cases):
     lis = ''.join(f'<li class="card"><span class="ben-k">{i:02d}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for i, (h, p) in enumerate(items, 1))
