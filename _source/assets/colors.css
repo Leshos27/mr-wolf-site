@@ -437,15 +437,19 @@ mark.todo { background: color-mix(in srgb, var(--danger) 18%, transparent); colo
 .cmp-case { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; opacity: 0; visibility: hidden; transform: translateY(8px);
   transition: opacity 500ms var(--ease), transform 500ms var(--ease), visibility 0s 500ms; }
 .cmp-case.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 600ms var(--ease) 120ms, transform 600ms var(--ease) 120ms, visibility 0s; }
-.cmp-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.cmp-tab { position: relative; overflow: hidden; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); color: var(--muted); font: inherit; font-size: 0.875rem;
-  padding: 8px 14px; min-height: 38px; border-radius: 999px; cursor: pointer; transition: color 240ms, border-color 240ms, background 240ms; }
-.cmp-tab.is-on { color: var(--text); border-color: color-mix(in srgb, var(--acc) 55%, transparent); background: color-mix(in srgb, var(--acc) 10%, transparent); }
-.cmp-tab::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--acc); transform: scaleX(0); transform-origin: left; }
+.cmp-tabs { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: -4px; }
+/* each dot is a 24px touch target; the visible dot and its progress fill are drawn inside it */
+.cmp-tab { position: relative; width: 22px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; transition: width 420ms var(--ease); }
+.cmp-tab::before, .cmp-tab::after { content: ""; position: absolute; left: 7px; right: 7px; top: 8px; height: 8px; border-radius: 999px; }
+.cmp-tab::before { background: rgba(255, 255, 255, 0.22); transition: background 240ms; }
+.cmp-tab::after { background: var(--acc); transform: scaleX(0); transform-origin: left; }
+.cmp-tab.is-on { width: 52px; }
+.cmp-tab.is-on::before { background: rgba(255, 255, 255, 0.14); }
 .cmp-tab.run::after { animation: cmpProgress var(--cmp-dur, 8s) linear forwards; }
 .compare:hover .cmp-tab::after, .compare:focus-within .cmp-tab::after, .compare.idle .cmp-tab::after { animation-play-state: paused; }
 @keyframes cmpProgress { to { transform: scaleX(1); } }
-@media (hover: hover) and (pointer: fine) { .cmp-tab:hover { color: var(--text); border-color: var(--acc); } }
+@media (hover: hover) and (pointer: fine) { .cmp-tab:not(.is-on):hover::before { background: rgba(255, 255, 255, 0.45); } }
+.cmp-tab:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { .cmp-tab.run::after { animation: none; } .cmp-case { transition: none; transform: none; } }
 .cmp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .cmp-top h3 { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; }
@@ -481,3 +485,26 @@ mark.todo { background: color-mix(in srgb, var(--danger) 18%, transparent); colo
 .about-next .next { min-height: 300px; }
 .about-next .next h2 { font-size: clamp(1.75rem, 1rem + 1.6vw, 2.5rem); }
 @media (max-width: 960px) { .about-next { grid-template-columns: 1fr; } }
+
+/* ---------- home: one-off strip with its own picture (clock + tools, drawn like the scenes) ---------- */
+.oneoff-strip { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(18px, 2.4vw, 36px); padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.6vw, 40px); min-height: 152px; }
+.os-art { display: grid; place-items: center; width: 150px; height: 150px; margin: -12px 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(150, 180, 225, 0.16), transparent 72%); }
+.os-art svg { width: 140px; height: 140px; filter: drop-shadow(0 0 5px rgba(185, 210, 242, 0.5)); overflow: visible; }
+.os-hand { transform-origin: 50px 48px; transform-box: view-box; }
+.os-hand--m { animation: osSpin 9s linear infinite; }
+.os-hand--h { animation: osSpin 108s linear infinite; }
+@keyframes osSpin { to { transform: rotate(360deg); } }
+.os-tools { transform-origin: 82px 84px; transform-box: view-box; transition: transform 600ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .oneoff-strip:hover .os-tools { transform: rotate(-8deg); } }
+.os-text { flex-direction: column; align-items: flex-start; gap: 8px; }
+.os-tag { align-self: flex-start; }
+.os-text strong { font-size: clamp(1.5rem, 1.05rem + 1.3vw, 2.25rem); line-height: 1.15; }
+.os-sub { font-size: 1.0625rem; }
+@media (prefers-reduced-motion: reduce) { .os-hand { animation: none; } }
+@media (max-width: 760px) {
+  .oneoff-strip { grid-template-columns: auto 1fr; align-items: center; padding: 20px; min-height: 0; }
+  .os-art { width: 96px; height: 96px; margin: -6px 0; }
+  .os-art svg { width: 92px; height: 92px; }
+  .os-go { grid-column: 1 / -1; }
+}
