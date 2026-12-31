@@ -42,6 +42,7 @@ FOOT_OPERATOR = ', '.join(x for x in (SITE.get('OPERATOR_SHORT', ''), ('ИНН '
 VERIFY = f'<meta name="yandex-verification" content="{H.escape(SITE["YANDEX_VERIFICATION"])}">\n' if SITE.get('YANDEX_VERIFICATION') else ''
 
 # Optional blocks: <!--IF:KEY-->shown when SITE[KEY] is set<!--ELSE:KEY-->otherwise<!--/IF:KEY-->  (ELSE part is optional)
+SITE.setdefault('MESSENGERS', 'yes' if SITE.get('TELEGRAM') or SITE.get('WHATSAPP') else '')
 SITE.setdefault('PHONE_TEL', re.sub(r'[^\d+]', '', SITE.get('PHONE', '')))
 def cond(html):
     def pick(m):

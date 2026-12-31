@@ -52,14 +52,14 @@ ROLES = ['Собственник квартиры или дома', 'Собст�
 # Contact rows are filled from CONFIG in assets/site.js; until then the placeholder text stays.
 CONTACT_LINES = """          <dl class="contact-lines">
             <div><dt>Телефон</dt><dd><a data-contact="phone">Номер добавим при запуске</a></dd></div>
-            <div><dt>Telegram</dt><dd><a data-contact="telegram">Добавим при запуске</a></dd></div>
-            <div><dt>WhatsApp</dt><dd><a data-contact="whatsapp">Добавим при запуске</a></dd></div>
-            <div><dt>Почта</dt><dd><a data-contact="email">Добавим при запуске</a></dd></div>
+<!--IF:TELEGRAM-->            <div><dt>Telegram</dt><dd><a data-contact="telegram">Добавим при запуске</a></dd></div>
+<!--/IF:TELEGRAM--><!--IF:WHATSAPP-->            <div><dt>WhatsApp</dt><dd><a data-contact="whatsapp">Добавим при запуске</a></dd></div>
+<!--/IF:WHATSAPP-->            <div><dt>Почта</dt><dd><a data-contact="email">Добавим при запуске</a></dd></div>
             <div><dt>Где работаем</dt><dd><span data-contact="city">Москва и Московская область</span></dd></div>
             <div data-contact-row="hours"><dt>Часы работы</dt><dd><span data-contact="hours">Добавим при запуске</span></dd></div>
           </dl>"""
 
-def contact(role, title='Нет нерешаемых вопросов', text='Остались вопросы? Позвоните или напишите в Telegram или WhatsApp. Перезвоним в рабочее время, разберёмся в задаче и предложим формат и стоимость.'):
+def contact(role, title='Нет нерешаемых вопросов', text='Остались вопросы? <!--IF:MESSENGERS-->Позвоните или напишите в мессенджер.<!--ELSE:MESSENGERS-->Позвоните или оставьте заявку.<!--/IF:MESSENGERS--> Перезвоним в рабочее время, разберёмся в задаче и предложим формат и стоимость.'):
     opts = '\n            '.join(f'<option{" selected" if r == role else ""}>{r}</option>' for r in ROLES)
     return f"""  <section class="section" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
