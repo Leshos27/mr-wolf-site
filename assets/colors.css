@@ -508,3 +508,7 @@ mark.todo { background: color-mix(in srgb, var(--danger) 18%, transparent); colo
   .os-art svg { width: 92px; height: 92px; }
   .os-go { grid-column: 1 / -1; }
 }
+
+.page-about .p-hero h1 { font-size: clamp(2.25rem, 1rem + 3.2vw, 4.25rem); max-width: 17ch; }
+.page-about .p-hero h1 em { font-style: normal; color: var(--acc); }
+.page-about .split > div .lead + .lead { margin-top: -6px; }
